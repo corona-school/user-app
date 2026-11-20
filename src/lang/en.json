@@ -2511,5 +2511,47 @@
         "submitSuccessDescription": "Your feedback has been sent",
         "skip": "Skip",
         "submit": "Send feedback"
+    },
+    "courseCard": {
+        "status": {
+            "draft": "Draft",
+            "submitted": "In review",
+            "denied": "Rejected",
+            "onHold": "On hold",
+            "seatsAvailable": "Seats available",
+            "fewSeatsLeft": "{{count}} seats left",
+            "oneSeatLeft": "1 seat left",
+            "full": "Waiting list",
+            "ended": "Ended",
+            "registrationClosed": "Registration closed",
+            "cancelled": "Cancelled",
+            "live": "Live",
+            "joined": "Registered",
+            "onWaitinglist": "On waiting list"
+        },
+        "category": {
+            "revision": "Tutoring course",
+            "language": "German course",
+            "focus": "Focus course",
+            "homework_help": "Homework help",
+            "club": "Club",
+            "coaching": "Coaching"
+        },
+        "time": "{{start}}",
+        "timeRange": "{{start}} to {{end}}",
+        "lectures_one": "{{count}} lesson",
+        "lectures_other": "{{count}} lessons",
+        "currentLecture": "Lesson #{{current}} of {{count}}",
+        "seats_one": "{{count}} seat",
+        "seats_other": "{{count}} seats",
+        "freeSeats_one": "{{count}} seat free",
+        "freeSeats_other": "{{count}} seats free",
+        "grade": "Grade {{grade}}",
+        "gradeRange": "Grades {{min}} to {{max}}",
+        "actions": {
+            "duplicate": "Copy course",
+            "edit": "Edit course",
+            "delete": "Delete course"
+        }
     }
 }

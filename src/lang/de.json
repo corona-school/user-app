@@ -2511,5 +2511,47 @@
         "submitSuccessDescription": "Dein Feedback wurde gesendet",
         "skip": "Überspringen",
         "submit": "Feedback senden"
+    },
+    "courseCard": {
+        "status": {
+            "draft": "Entwurf",
+            "submitted": "In Prüfung",
+            "denied": "Abgelehnt",
+            "onHold": "Warteschleife",
+            "seatsAvailable": "Plätze frei",
+            "fewSeatsLeft": "{{count}} Plätze frei",
+            "oneSeatLeft": "1 Platz frei",
+            "full": "Warteliste",
+            "ended": "Beendet",
+            "registrationClosed": "Anmeldung vorbei",
+            "cancelled": "Abgesagt",
+            "live": "Live",
+            "joined": "Angemeldet",
+            "onWaitinglist": "Auf Warteliste"
+        },
+        "category": {
+            "revision": "Nachhilfe-Kurs",
+            "language": "Deutsch-Kurs",
+            "focus": "Fokus-Kurs",
+            "homework_help": "Hausaufgabenhilfe",
+            "club": "Club",
+            "coaching": "Coaching"
+        },
+        "time": "{{start}} Uhr",
+        "timeRange": "{{start}} bis {{end}} Uhr",
+        "lectures_one": "{{count}} Lektion",
+        "lectures_other": "{{count}} Lektionen",
+        "currentLecture": "Lektion #{{current}} von {{count}}",
+        "seats_one": "{{count}} Platz",
+        "seats_other": "{{count}} Plätze",
+        "freeSeats_one": "{{count}} Platz frei",
+        "freeSeats_other": "{{count}} Plätze frei",
+        "grade": "{{grade}}. Klasse",
+        "gradeRange": "{{min}}. bis {{max}}. Klasse",
+        "actions": {
+            "duplicate": "Kurs kopieren",
+            "edit": "Kurs bearbeiten",
+            "delete": "Kurs löschen"
+        }
     }
 }
