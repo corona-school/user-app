@@ -1,0 +1,21 @@
+import { type Icon as TablerIcon } from '@tabler/icons-react';
+import { cn } from '@/lib/Tailwind';
+
+interface CourseCardDetailProps {
+    icon: TablerIcon;
+    children: React.ReactNode;
+    /// Medium weight text, used for the schedule row
+    emphasized?: boolean;
+    // Truncate the text with an ellipsis instead of wrapping
+    truncate?: boolean;
+    className?: string;
+}
+
+export const CourseCardDetail = ({ icon: Icon, children, emphasized, truncate, className }: CourseCardDetailProps) => {
+    return (
+        <div className={cn('flex min-w-0 items-center gap-1 text-primary', className)}>
+            <Icon aria-hidden className="shrink-0" size={20} />
+            <span className={cn('text-subtle', emphasized ? 'font-medium leading-2' : 'font-normal leading-[18px]', truncate && 'truncate')}>{children}</span>
+        </div>
+    );
+};
