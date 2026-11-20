@@ -29,6 +29,8 @@ export interface CourseCardProps {
     currentLecture?: number;
     participantsCount?: number;
     maxParticipants?: number;
+    // Hides the free seats detail when there are none left (e.g. for pupils)
+    hideZeroFreeSeats?: boolean;
     minGrade?: number;
     maxGrade?: number;
     instructors?: string[];
@@ -54,6 +56,7 @@ export const CourseCard = ({
     currentLecture,
     participantsCount,
     maxParticipants,
+    hideZeroFreeSeats,
     minGrade,
     maxGrade,
     instructors = [],
@@ -72,6 +75,7 @@ export const CourseCard = ({
     const startDate = start ? DateTime.fromISO(start).setLocale(i18n.language) : undefined;
     const endDate = startDate && duration ? startDate.plus({ minutes: duration }) : undefined;
     const freeSeats = maxParticipants !== undefined ? Math.max(maxParticipants - (participantsCount ?? 0), 0) : undefined;
+    const showSeats = maxParticipants !== undefined && !(hasStarted && hideZeroFreeSeats && freeSeats === 0);
     const gradeRange = formatGradeRange(minGrade, maxGrade);
     const showMenu = hasCourseCardMenuActions({ onDuplicate, onEdit, onDelete });
 
@@ -136,7 +140,7 @@ export const CourseCard = ({
                 <h3 className="line-clamp-3 min-h-[66px] text-base font-semibold leading-[21.6px] tracking-[-0.08px] [overflow-wrap:anywhere]">{title}</h3>
 
                 <div className="flex flex-col gap-2">
-                    {(lectureCount !== undefined || maxParticipants !== undefined) && (
+                    {(lectureCount !== undefined || showSeats) && (
                         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                             {lectureCount !== undefined && (
                                 <CourseCardDetail icon={IconRefreshDot}>
@@ -145,7 +149,7 @@ export const CourseCard = ({
                                         : t('courseCard.lectures', { count: lectureCount })}
                                 </CourseCardDetail>
                             )}
-                            {maxParticipants !== undefined && (
+                            {showSeats && (
                                 <CourseCardDetail icon={IconUsersGroup}>
                                     {hasStarted ? t('courseCard.freeSeats', { count: freeSeats }) : t('courseCard.seats', { count: maxParticipants })}
                                 </CourseCardDetail>
