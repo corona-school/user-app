@@ -1,10 +1,10 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useQuery } from '@apollo/client';
-import { IconCheck, IconInfoCircleFilled } from '@tabler/icons-react';
+import { IconInfoCircleFilled } from '@tabler/icons-react';
 import { gql } from '@/gql';
-import { Course_Category_Enum, Course_Subject_Enum } from '@/gql/graphql';
+import { Course_Subject_Enum } from '@/gql/graphql';
 import WithNavigation from '@/components/WithNavigation';
 import NotificationAlert from '@/components/notifications/NotificationAlert';
 import AsNavigationItem from '@/components/AsNavigationItem';
@@ -13,16 +13,10 @@ import SwitchLanguageButton from '@/components/SwitchLanguageButton';
 import { Breadcrumb } from '@/components/Breadcrumb';
 import { Typography } from '@/components/Typography';
 import { Tabs, TabsList, TabsTrigger } from '@/components/Panels';
-import { CourseCard } from '@/components/course/CourseCard';
-import { Toggle } from '@/components/Toggle';
-import {
-    formatGradeRange,
-    getCourseStatuses,
-    getCourseSubjectLabel,
-    getCurrentLecture,
-    getSeatsLeft,
-    getSubjectLabel,
-} from '@/components/course/courseCardHelpers';
+import { SubcourseCard } from '@/components/course/SubcourseCard';
+import { COURSE_CATEGORY_FILTERS, CourseCategoryFilter, CourseCategoryFilterValue } from '@/components/course/CourseCategoryFilter';
+import { CourseSubjectFilter } from '@/components/course/CourseSubjectFilter';
+import { formatGradeRange } from '@/components/course/courseCardHelpers';
 import { usePageTitle } from '@/hooks/usePageTitle';
 
 const query = gql(`
@@ -88,29 +82,19 @@ const query = gql(`
 `);
 
 type CourseFilter = 'all' | 'myGrade' | 'joined';
-type CategoryFilter = 'all' | 'focus' | 'language' | 'revision' | 'homework_help';
-
-const CATEGORY_FILTERS: Record<CategoryFilter, Course_Category_Enum[] | undefined> = {
-    all: undefined,
-    focus: [Course_Category_Enum.Focus],
-    language: [Course_Category_Enum.Language],
-    revision: [Course_Category_Enum.Revision],
-    homework_help: [Course_Category_Enum.HomeworkHelp],
-};
 
 const PupilGroup = () => {
     const { t } = useTranslation();
-    const navigate = useNavigate();
     usePageTitle('Schüler Gruppe');
 
     const [courseFilter, setCourseFilter] = useState<CourseFilter>('all');
-    const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('all');
+    const [categoryFilter, setCategoryFilter] = useState<CourseCategoryFilterValue>('all');
     const [subjectFilters, setSubjectFilters] = useState<Course_Subject_Enum[]>([]);
     const [grade, setGrade] = useState<number>();
 
     const { data: currentData, previousData } = useQuery(query, {
         variables: {
-            categories: CATEGORY_FILTERS[categoryFilter],
+            categories: COURSE_CATEGORY_FILTERS[categoryFilter],
             subjects: subjectFilters.length ? subjectFilters : undefined,
             grade: courseFilter === 'myGrade' ? grade : undefined,
             onlyKnown: courseFilter === 'joined' || undefined,
@@ -122,13 +106,6 @@ const PupilGroup = () => {
 
     const enrollmentLimit = data?.me.pupil?.canJoinSubcourses.limit;
     const subcourses = data?.subcoursesForUser.subcourses ?? [];
-    const subjects = useMemo(
-        () =>
-            (data?.subcoursesForUser.subjectCounts ?? [])
-                .map(({ subject, count }) => ({ subject, count, label: getSubjectLabel(subject) }))
-                .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label)),
-        [data]
-    );
 
     const handleOnCourseFilterChange = (value: string) => {
         setCourseFilter(value as CourseFilter);
@@ -136,13 +113,9 @@ const PupilGroup = () => {
         setSubjectFilters([]);
     };
 
-    const handleOnCategoryFilterChange = (value: CategoryFilter) => {
+    const handleOnCategoryFilterChange = (value: CourseCategoryFilterValue) => {
         setCategoryFilter(value);
         setSubjectFilters([]);
-    };
-
-    const toggleSubjectFilter = (subject: Course_Subject_Enum) => {
-        setSubjectFilters((prev) => (prev.includes(subject) ? prev.filter((it) => it !== subject) : [...prev, subject]));
     };
 
     return (
@@ -200,36 +173,14 @@ const PupilGroup = () => {
                                             </Typography>
                                         )}
                                     </div>
-                                    <div className="-mx-4 flex gap-2 overflow-x-auto px-4 py-0.5 md:mx-0 md:px-0">
-                                        {(Object.keys(CATEGORY_FILTERS) as CategoryFilter[]).map((category) => (
-                                            <Toggle
-                                                key={category}
-                                                variant="pill"
-                                                size="xl"
-                                                pressed={categoryFilter === category}
-                                                onPressedChange={() => handleOnCategoryFilterChange(category)}
-                                            >
-                                                {t(`matching.group.pupil.category.${category}`)}
-                                            </Toggle>
-                                        ))}
-                                    </div>
+                                    <CourseCategoryFilter value={categoryFilter} onChange={handleOnCategoryFilterChange} />
                                     {/* German courses all share the same subject, so filtering by it doesn't help */}
-                                    {categoryFilter !== 'language' && subjects.length > 0 && (
-                                        <div className="-mx-4 flex gap-1 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
-                                            {subjects.map(({ subject, count, label }) => (
-                                                <Toggle
-                                                    key={subject}
-                                                    variant="filter"
-                                                    size="xs"
-                                                    pressed={subjectFilters.includes(subject)}
-                                                    onPressedChange={() => toggleSubjectFilter(subject)}
-                                                >
-                                                    {subjectFilters.includes(subject) && <IconCheck aria-hidden size={16} className="tabler-icon-thick" />}
-                                                    {label}
-                                                    <span className="text-primary-light">{count}</span>
-                                                </Toggle>
-                                            ))}
-                                        </div>
+                                    {categoryFilter !== 'language' && (
+                                        <CourseSubjectFilter
+                                            subjectCounts={data.subcoursesForUser.subjectCounts}
+                                            value={subjectFilters}
+                                            onChange={setSubjectFilters}
+                                        />
                                     )}
                                 </div>
                             </div>
@@ -238,34 +189,11 @@ const PupilGroup = () => {
                                 <Typography className="text-detail font-medium leading-[18px]">
                                     {t(`matching.group.pupil.count.${courseFilter}`, { count: data.subcoursesForUser.total })}
                                 </Typography>
-                                {subcourses.length === 0 && <Typography className="text-subtle">{t('matching.group.pupil.empty')}</Typography>}
+                                {subcourses.length === 0 && <Typography className="text-subtle">{t('courseList.empty')}</Typography>}
                                 <div className="flex flex-wrap justify-center gap-4 md:justify-start">
-                                    {subcourses.map((subcourse) => {
-                                        const subjectLabel = getCourseSubjectLabel(subcourse.course.subject);
-                                        return (
-                                            <CourseCard
-                                                key={subcourse.id}
-                                                scrollId={subcourse.id}
-                                                title={subcourse.course.name}
-                                                image={subcourse.course.image?.url ?? undefined}
-                                                statuses={getCourseStatuses(subcourse)}
-                                                seatsLeft={getSeatsLeft(subcourse)}
-                                                start={subcourse.nextLecture?.start ?? subcourse.firstLecture?.start}
-                                                duration={subcourse.nextLecture?.duration ?? subcourse.firstLecture?.duration}
-                                                category={subcourse.course.category}
-                                                tags={[...(subjectLabel ? [subjectLabel] : []), ...subcourse.course.tags.map((tag) => tag.name)]}
-                                                lectureCount={subcourse.lectures.length}
-                                                currentLecture={getCurrentLecture(subcourse.lectures)}
-                                                participantsCount={subcourse.participantsCount}
-                                                maxParticipants={subcourse.maxParticipants}
-                                                hideZeroFreeSeats
-                                                minGrade={subcourse.minGrade ?? undefined}
-                                                maxGrade={subcourse.maxGrade ?? undefined}
-                                                instructors={subcourse.instructors.map((instructor) => `${instructor.firstname} ${instructor.lastname}`)}
-                                                onClick={() => navigate(`/single-course/${subcourse.id}`)}
-                                            />
-                                        );
-                                    })}
+                                    {subcourses.map((subcourse) => (
+                                        <SubcourseCard key={subcourse.id} subcourse={subcourse} hideZeroFreeSeats />
+                                    ))}
                                 </div>
                             </div>
                         </div>
