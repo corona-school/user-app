@@ -78,11 +78,15 @@ export const getCourseStatuses = (subcourse: SubcourseLike, now = Date.now()): C
     return statuses;
 };
 
+export const getSubjectLabel = (courseSubject: Course_Subject_Enum): string => {
+    const subject = courseSubjectToSubject(courseSubject) ?? courseSubject;
+    return i18next.t(`lernfair.subjects.${subject}`);
+};
+
 export const getCourseSubjectLabel = (courseSubject?: Course_Subject_Enum | null): string | undefined => {
     // German courses already show the "Deutsch-Kurs" category tag, the subject is not needed in this case
     if (!courseSubject || courseSubject === Course_Subject_Enum.DeutschAlsZweitsprache) return undefined;
-    const subject = courseSubjectToSubject(courseSubject) ?? courseSubject;
-    return i18next.t(`lernfair.subjects.${subject}`);
+    return getSubjectLabel(courseSubject);
 };
 
 /** e.g. "8. bis 10. Klasse, in Ausbildung" */

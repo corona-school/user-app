@@ -1453,6 +1453,26 @@
                 "header": "Gruppen-Kurse",
                 "title": "Angebote",
                 "content": "Auf dieser Seite findest du deine Kurse, Empfehlungen für dich und weitere Angebote. Du suchst etwas Spezielles? Dann nutze doch unsere Suchfunktion.",
+                "enrollmentLimit": "Du kannst dich bei max. {{count}} Kursen gleichzeitig anmelden.",
+                "grade": "Deine Jahrgangsstufe: <0>{{grade}}</0> <1>hier ändern</1>",
+                "filter": {
+                    "all": "Alle",
+                    "myGrade": "Meine Klassenstufe",
+                    "joined": "Angemeldet"
+                },
+                "count": {
+                    "all": "Alle Kurse ({{count}})",
+                    "myGrade": "Kurse für deine Klassenstufe ({{count}})",
+                    "joined": "Deine Kurse ({{count}})"
+                },
+                "category": {
+                    "all": "Alle",
+                    "focus": "Fokus-Kurse",
+                    "language": "Deutsch-Kurse",
+                    "revision": "Nachhilfe-Kurse",
+                    "homework_help": "Hausaufgabenhilfe"
+                },
+                "empty": "Hier gibt es gerade keine passenden Kurse.",
                 "tabs": {
                     "tab1": {
                         "title": "Meine Kurse"
@@ -2521,7 +2541,7 @@
             "seatsAvailable": "Plätze frei",
             "fewSeatsLeft": "{{count}} Plätze frei",
             "oneSeatLeft": "1 Platz frei",
-            "full": "Warteliste",
+            "full": "Ausgebucht (Warteliste offen)",
             "ended": "Beendet",
             "registrationClosed": "Anmeldung vorbei",
             "cancelled": "Abgesagt",
