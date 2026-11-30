@@ -1375,15 +1375,7 @@
                     "all": "All courses ({{count}})",
                     "myGrade": "Courses for your grade ({{count}})",
                     "joined": "Your courses ({{count}})"
-                },
-                "category": {
-                    "all": "All",
-                    "focus": "Focus courses",
-                    "language": "German courses",
-                    "revision": "Tutoring courses",
-                    "homework_help": "Homework help"
-                },
-                "empty": "There are no matching courses right now."
+                }
             },
             "helper": {
                 "course": {
@@ -1407,7 +1399,17 @@
                 "header": "Group courses",
                 "title": "Group courses",
                 "content": "In our courses, you have the opportunity to help several pupils at once. We offer different course formats: Tutoring courses, focus courses and 'German for beginners'.",
-                "button": "Create course"
+                "button": "Create course",
+                "notInstructor": "You are currently not registered as a course instructor.",
+                "moreInfo": "More information",
+                "filter": {
+                    "all": "All",
+                    "mine": "My courses"
+                },
+                "count": {
+                    "all": "All courses ({{count}})",
+                    "mine": "All my courses ({{count}})"
+                }
             }
         },
         "dissolve": {
@@ -2572,6 +2574,43 @@
             "duplicate": "Copy course",
             "edit": "Edit course",
             "delete": "Delete course"
+        }
+    },
+    "courseList": {
+        "category": {
+            "all": "All",
+            "focus": "Focus courses",
+            "language": "German courses",
+            "revision": "Tutoring courses",
+            "homework_help": "Homework help"
+        },
+        "empty": "There are no matching courses right now.",
+        "create": {
+            "title": "Create a new course",
+            "description": "Set up a course and submit it for review"
+        },
+        "guide": {
+            "title": "How your courses work",
+            "description": "Every course gets a card. The label at the top left shows you where your course currently stands:",
+            "steps": {
+                "draft": {
+                    "title": "Set up the course",
+                    "description": "Set the title, description, dates and grades. You can keep editing the draft at any time."
+                },
+                "submitted": {
+                    "title": "Review by Lern-Fair",
+                    "description": "As soon as you submit the course, we take a look at it – usually within a few days."
+                },
+                "published": {
+                    "title": "Published",
+                    "description": "Pupils can now sign up. The label shows you how many seats are still free."
+                },
+                "live": {
+                    "title": "Run the course",
+                    "description": "During a lesson the card says “Live”. You start the meeting from the course page."
+                }
+            },
+            "actions": "Use the menu at the top right of your cards to duplicate, edit or delete courses."
         }
     }
 }
