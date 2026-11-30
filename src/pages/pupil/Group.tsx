@@ -4,7 +4,6 @@ import { Link } from 'react-router-dom';
 import { useQuery } from '@apollo/client';
 import { IconInfoCircleFilled } from '@tabler/icons-react';
 import { gql } from '@/gql';
-import { Course_Subject_Enum } from '@/gql/graphql';
 import WithNavigation from '@/components/WithNavigation';
 import NotificationAlert from '@/components/notifications/NotificationAlert';
 import AsNavigationItem from '@/components/AsNavigationItem';
@@ -14,10 +13,11 @@ import { Breadcrumb } from '@/components/Breadcrumb';
 import { Typography } from '@/components/Typography';
 import { Tabs, TabsList, TabsTrigger } from '@/components/Panels';
 import { SubcourseCard } from '@/components/course/SubcourseCard';
-import { COURSE_CATEGORY_FILTERS, CourseCategoryFilter, CourseCategoryFilterValue } from '@/components/course/CourseCategoryFilter';
+import { COURSE_CATEGORY_FILTERS, CourseCategoryFilter } from '@/components/course/CourseCategoryFilter';
 import { CourseSubjectFilter } from '@/components/course/CourseSubjectFilter';
 import { formatGradeRange } from '@/components/course/courseCardHelpers';
 import { usePageTitle } from '@/hooks/usePageTitle';
+import { useCourseListFilters } from '@/hooks/useCourseListFilters';
 
 const query = gql(`
     query PupilSubcourseOverview($categories: [course_category_enum!], $subjects: [course_subject_enum!], $grade: Int, $onlyKnown: Boolean) {
@@ -81,15 +81,20 @@ const query = gql(`
     }
 `);
 
-type CourseFilter = 'all' | 'myGrade' | 'joined';
+const COURSE_FILTERS = ['all', 'myGrade', 'joined'] as const;
 
 const PupilGroup = () => {
     const { t } = useTranslation();
     usePageTitle('Schüler Gruppe');
 
-    const [courseFilter, setCourseFilter] = useState<CourseFilter>('all');
-    const [categoryFilter, setCategoryFilter] = useState<CourseCategoryFilterValue>('all');
-    const [subjectFilters, setSubjectFilters] = useState<Course_Subject_Enum[]>([]);
+    const {
+        tab: courseFilter,
+        setTab: setCourseFilter,
+        category: categoryFilter,
+        setCategory: setCategoryFilter,
+        subjects: subjectFilters,
+        setSubjects: setSubjectFilters,
+    } = useCourseListFilters(COURSE_FILTERS);
     const [grade, setGrade] = useState<number>();
 
     const { data: currentData, previousData } = useQuery(query, {
@@ -107,16 +112,7 @@ const PupilGroup = () => {
     const enrollmentLimit = data?.me.pupil?.canJoinSubcourses.limit;
     const subcourses = data?.subcoursesForUser.subcourses ?? [];
 
-    const handleOnCourseFilterChange = (value: string) => {
-        setCourseFilter(value as CourseFilter);
-        setCategoryFilter('all');
-        setSubjectFilters([]);
-    };
-
-    const handleOnCategoryFilterChange = (value: CourseCategoryFilterValue) => {
-        setCategoryFilter(value);
-        setSubjectFilters([]);
-    };
+    const handleOnCourseFilterChange = (value: string) => setCourseFilter(value as typeof courseFilter);
 
     return (
         <AsNavigationItem path="group">
@@ -152,7 +148,7 @@ const PupilGroup = () => {
                                     <div className="flex flex-col gap-2 md:flex-row md:items-center md:gap-4">
                                         <Tabs value={courseFilter} onValueChange={handleOnCourseFilterChange}>
                                             <TabsList className="h-10 w-[369px] max-w-full justify-between rounded-md bg-primary-lighter p-1">
-                                                {(['all', 'myGrade', 'joined'] as const).map((filter) => (
+                                                {COURSE_FILTERS.map((filter) => (
                                                     <TabsTrigger
                                                         key={filter}
                                                         value={filter}
@@ -173,7 +169,7 @@ const PupilGroup = () => {
                                             </Typography>
                                         )}
                                     </div>
-                                    <CourseCategoryFilter value={categoryFilter} onChange={handleOnCategoryFilterChange} />
+                                    <CourseCategoryFilter value={categoryFilter} onChange={setCategoryFilter} />
                                     {/* German courses all share the same subject, so filtering by it doesn't help */}
                                     {categoryFilter !== 'language' && (
                                         <CourseSubjectFilter
