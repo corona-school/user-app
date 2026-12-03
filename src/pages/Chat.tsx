@@ -37,7 +37,7 @@ const Chat: React.FC = () => {
         subject: '',
         conversationId: '',
     });
-    const { session } = useChat();
+    const { session, lastConversationId, setLastConversationId } = useChat();
     const { isMobile } = useLayoutHelper();
     const { t } = useTranslation();
     const location = useLocation();
@@ -52,7 +52,7 @@ const Chat: React.FC = () => {
     const locationState = location.state as { conversationId: string };
     const conversationId = locationState?.conversationId ?? conversationIdParam;
     const messageTemplate = messageTemplateId ? messageTemplates[messageTemplateId] : null;
-    const [selectedChatId, setSelectedChatId] = useState<string>(conversationId);
+    const [selectedChatId, setSelectedChatId] = useState<string | null>(conversationId ?? lastConversationId);
 
     useEffect(() => {
         if (conversationIdParam) {
@@ -114,7 +114,9 @@ const Chat: React.FC = () => {
         });
 
         inbox.mount(inboxRef.current);
-        inbox.select(selectedChatId);
+        // Without a chat to open, `undefined` lets TalkJS open the most recent one (the first in the list).
+        // On mobile that would hide the list, so `null` keeps it visible there.
+        inbox.select(selectedChatId || (isMobile ? null : undefined));
         inbox.onCustomMessageAction('contact-support', (event) => handleContactSupport(event));
 
         if (inbox?.isAlive && messageTemplate) {
@@ -124,6 +126,8 @@ const Chat: React.FC = () => {
         }
 
         inbox.onConversationSelected((event) => {
+            // Also null when the user goes back to the list on mobile, so the list is shown when they return
+            setLastConversationId(event.conversation?.id.toString() ?? null);
             if (!event.conversation?.id) return;
             setSelectedChatId(event.conversation?.id.toString());
         });

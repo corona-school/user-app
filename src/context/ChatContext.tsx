@@ -27,11 +27,16 @@ type IChatContext = {
     session: Talk.Session | null;
     talkLoaded: boolean;
     unreadMessagesCount: number;
+    // The chat last open on the chat page, reopened when the user comes back to it
+    lastConversationId: string | null;
+    setLastConversationId: (conversationId: string | null) => void;
 };
 const ChatContext = createContext<IChatContext>({
     session: null,
     talkLoaded: false,
     unreadMessagesCount: 0,
+    lastConversationId: null,
+    setLastConversationId: () => {},
 });
 
 export enum SystemMessage {
@@ -69,6 +74,7 @@ export const LFChatProvider: React.FC<{ children: ReactNode }> = ({ children }) 
     const [session, setSession] = useState<Talk.Session | null>(null);
     const [talkLoaded, markTalkLoaded] = useState<boolean>(false);
     const [unreadMessagesCount, setUnreadMessagesCount] = useState<number>(0);
+    const [lastConversationId, setLastConversationId] = useState<string | null>(null);
     const { i18n } = useTranslation();
 
     const { sessionState, user, userId } = useUserAuth();
@@ -78,6 +84,9 @@ export const LFChatProvider: React.FC<{ children: ReactNode }> = ({ children }) 
     });
 
     const myChatSignature = data?.me.chatSignature;
+
+    // Another user must not get the previous user's chat opened
+    useEffect(() => setLastConversationId(null), [userId]);
 
     useEffect(() => {
         Talk.ready.then(() => markTalkLoaded(true));
@@ -128,12 +137,12 @@ export const LFChatProvider: React.FC<{ children: ReactNode }> = ({ children }) 
         });
     }, [session]);
 
-    const contextValue = useMemo(() => ({ session, talkLoaded, unreadMessagesCount }), [session, talkLoaded, unreadMessagesCount]);
+    const contextValue = useMemo(
+        () => ({ session, talkLoaded, unreadMessagesCount, lastConversationId, setLastConversationId }),
+        [session, talkLoaded, unreadMessagesCount, lastConversationId]
+    );
 
     return <ChatContext.Provider value={contextValue}>{children}</ChatContext.Provider>;
 };
 
-export const useChat = () => {
-    const { session, talkLoaded, unreadMessagesCount } = useContext(ChatContext);
-    return { session, talkLoaded, unreadMessagesCount };
-};
+export const useChat = () => useContext(ChatContext);
