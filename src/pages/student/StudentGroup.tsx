@@ -1,139 +1,61 @@
-import { Heading, useTheme, VStack, Stack, Button, useBreakpointValue } from 'native-base';
+import { useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import WithNavigation from '../../components/WithNavigation';
-import NotificationAlert from '../../components/notifications/NotificationAlert';
-import NavigationTabs from '../../components/NavigationTabs';
-import { useMemo, useState } from 'react';
-import { gql } from '../../gql';
 import { useQuery } from '@apollo/client';
-import { sortByDate } from '../../Utility';
 import { useMatomo } from '@jonkoops/matomo-tracker-react';
-import AsNavigationItem from '../../components/AsNavigationItem';
-import CenterLoadingSpinner from '../../components/CenterLoadingSpinner';
-import AlertMessage from '../../widgets/AlertMessage';
-import { CreateCourseError } from '../CreateCourse';
-import { DateTime } from 'luxon';
-import CourseGroups from './CourseGroups';
-import AllSubcourses from '../subcourse/AllSubcourses';
-import { Course_Category_Enum } from '../../gql/graphql';
-import { Subcourse } from '../../gql/graphql';
-import { useLayoutHelper } from '../../hooks/useLayoutHelper';
-import SwitchLanguageButton from '../../components/SwitchLanguageButton';
+import { IconLockFilled } from '@tabler/icons-react';
+import { gql } from '@/gql';
+import { Course_Category_Enum, Course_Coursestate_Enum, Subcourse } from '@/gql/graphql';
+import WithNavigation from '@/components/WithNavigation';
+import NotificationAlert from '@/components/notifications/NotificationAlert';
+import AsNavigationItem from '@/components/AsNavigationItem';
+import CenterLoadingSpinner from '@/components/CenterLoadingSpinner';
+import SwitchLanguageButton from '@/components/SwitchLanguageButton';
 import { Breadcrumb } from '@/components/Breadcrumb';
-import TruncatedText from '@/components/TruncatedText';
 import { Typography } from '@/components/Typography';
+import { Alert } from '@/components/Alert';
+import { Tabs, TabsList, TabsTrigger } from '@/components/Panels';
+import { SubcourseCard, SubcourseCardData } from '@/components/course/SubcourseCard';
+import { CreateCourseCard } from '@/components/course/CreateCourseCard';
+import { CourseGuide } from '@/components/course/CourseGuide';
+import { COURSE_CATEGORY_FILTERS, CourseCategoryFilter } from '@/components/course/CourseCategoryFilter';
+import { CourseSubjectFilter } from '@/components/course/CourseSubjectFilter';
+import { getCourseStatuses } from '@/components/course/courseCardHelpers';
 import { DuplicateCourseModal } from '@/modals/DuplicateCourseModal';
-import { usePageTitle } from '@/hooks/usePageTitle';
 import { DeleteCourseModal } from '@/modals/DeleteCourseModal';
+import { usePageTitle } from '@/hooks/usePageTitle';
+import { useCourseListFilters } from '@/hooks/useCourseListFilters';
+import { CreateCourseError } from '../CreateCourse';
 
-const StudentGroup: React.FC = () => {
-    const { data, loading } = useQuery(
-        gql(`
-            query StudentCourseOverview {
-                me {
-                    student {
-                        canCreateCourse {
-                            allowed
-                            reason
-                        }
-                        subcoursesMentoring {
-                            id
-                            published
-                            cancelled
-                            participantsCount
-                            maxParticipants
-                            minGrade
-                            maxGrade
-                            allowChatContactParticipants
-                            allowChatContactProspects
-                            groupChatType
-                            joinAfterStart
-                            firstLecture {
-                                start
-                                duration
-                            }
-                            nextLecture {
-                                start
-                                duration
-                            }
-                            lectures {
-                                start
-                                duration
-                            }
-                            course {
-                                courseState
-                                name
-                                description
-                                image {
-                                    url
-                                    default
-                                }
-                                category
-                                outline
-                                allowContact
-                                subject
-                                tags {
-                                    id
-                                    name
-                                }
-                            }
-                        }
-                        subcoursesInstructing {
-                            id
-                            published
-                            cancelled
-                            participantsCount
-                            maxParticipants
-                            minGrade
-                            maxGrade
-                            allowChatContactParticipants
-                            allowChatContactProspects
-                            groupChatType
-                            joinAfterStart
-                            firstLecture {
-                                start
-                                duration
-                            }
-                            nextLecture {
-                                start
-                                duration
-                            }
-                            lectures {
-                                start
-                                duration
-                            }
-                            course {
-                                id
-                                courseState
-                                name
-                                description
-                                image {
-                                    url
-                                    default
-                                }
-                                category
-                                outline
-                                allowContact
-                                subject
-                                tags {
-                                    id
-                                    name
-                                }
-                            }
-                        }
-                    }
+const COURSE_INFO_URL = 'https://www.lern-fair.de/helfer/gruppen-kurse';
+
+const myCoursesQuery = gql(`
+    query StudentCourseOverview {
+        me {
+            student {
+                canCreateCourse {
+                    allowed
+                    reason
                 }
-
-                subcoursesPublic(take: 50) {
+                subcoursesMentoring {
                     id
                     published
                     cancelled
-                    minGrade
-                    maxGrade
                     participantsCount
                     maxParticipants
-                    isInstructor
+                    minGrade
+                    maxGrade
+                    allowChatContactParticipants
+                    allowChatContactProspects
+                    groupChatType
+                    joinAfterStart
+                    canEdit {
+                        allowed
+                    }
+                    instructors {
+                        firstname
+                        lastname
+                    }
                     firstLecture {
                         start
                         duration
@@ -147,14 +69,66 @@ const StudentGroup: React.FC = () => {
                         duration
                     }
                     course {
-                        name
+                        id
                         courseState
+                        name
                         description
                         image {
                             url
-                            default
                         }
                         category
+                        outline
+                        allowContact
+                        subject
+                        tags {
+                            id
+                            name
+                        }
+                    }
+                }
+                subcoursesInstructing {
+                    id
+                    published
+                    cancelled
+                    participantsCount
+                    maxParticipants
+                    minGrade
+                    maxGrade
+                    allowChatContactParticipants
+                    allowChatContactProspects
+                    groupChatType
+                    joinAfterStart
+                    canEdit {
+                        allowed
+                    }
+                    instructors {
+                        firstname
+                        lastname
+                    }
+                    firstLecture {
+                        start
+                        duration
+                    }
+                    nextLecture {
+                        start
+                        duration
+                    }
+                    lectures {
+                        start
+                        duration
+                    }
+                    course {
+                        id
+                        courseState
+                        name
+                        description
+                        image {
+                            url
+                        }
+                        category
+                        outline
+                        allowContact
+                        subject
                         tags {
                             id
                             name
@@ -162,216 +136,260 @@ const StudentGroup: React.FC = () => {
                     }
                 }
             }
-        `)
-    );
-    const { space, sizes } = useTheme();
-    const navigate = useNavigate();
-    const { isMobile } = useLayoutHelper();
+        }
+    }
+`);
+
+const allCoursesQuery = gql(`
+    query StudentSubcoursesForUser($categories: [course_category_enum!], $subjects: [course_subject_enum!]) {
+        subcoursesForUser(categories: $categories, subjects: $subjects) {
+            total
+            subjectCounts {
+                subject
+                count
+            }
+            subcourses(take: 50) {
+                id
+                published
+                cancelled
+                minGrade
+                maxGrade
+                participantsCount
+                maxParticipants
+                joinAfterStart
+                instructors {
+                    firstname
+                    lastname
+                }
+                firstLecture {
+                    start
+                    duration
+                }
+                nextLecture {
+                    start
+                    duration
+                }
+                lectures {
+                    start
+                    duration
+                }
+                course {
+                    name
+                    courseState
+                    image {
+                        url
+                    }
+                    category
+                    subject
+                    tags {
+                        name
+                    }
+                }
+            }
+        }
+    }
+`);
+
+const COURSE_FILTERS = ['all', 'mine'] as const;
+
+const isOver = (subcourse: SubcourseCardData) => ['ended', 'cancelled', 'denied'].includes(getCourseStatuses(subcourse)[0]);
+const startOf = (subcourse: SubcourseCardData) => new Date((subcourse.nextLecture ?? subcourse.firstLecture)?.start ?? 0).getTime();
+
+const StudentGroup = () => {
     const { t } = useTranslation();
-    const [duplicateCourse, setDuplicateCourse] = useState<undefined | Subcourse>(undefined);
-    const [courseToDelete, setCourseToDelete] = useState<undefined | Subcourse>(undefined);
-
-    const location = useLocation();
-    const locState = location?.state as {
-        errors: CreateCourseError[];
-        wasEdited: boolean;
-    };
-
-    const ContainerWidth = useBreakpointValue({
-        base: '100%',
-        lg: sizes['containerWidth'],
-    });
-
-    const ContentContainerWidth = useBreakpointValue({
-        base: '100%',
-        lg: sizes['contentContainerWidth'],
-    });
-
-    const ButtonContainer = useBreakpointValue({
-        base: '100%',
-        lg: sizes['desktopbuttonWidth'],
-    });
-
-    const unpublishedOrDraftedSubcourses = useMemo(
-        () =>
-            data?.me.student!.subcoursesInstructing.filter(
-                (it) => it.course.courseState === 'created' || (it.course.courseState === 'allowed' && !it.published) || it.course.courseState === 'submitted'
-            ),
-        [data?.me.student]
-    );
-    const pastOrCancelledSubcourses = useMemo(
-        () =>
-            sortByDate(
-                data?.me?.student?.subcoursesInstructing.filter(
-                    (sub) =>
-                        (sub.published &&
-                            sub.lectures.every(
-                                (lecture) => DateTime.fromISO(lecture.start).toMillis() + lecture.duration * 60000 < DateTime.now().toMillis()
-                            )) ||
-                        sub.course.courseState === 'denied' ||
-                        sub.cancelled
-                )
-            ),
-        [data?.me?.student?.subcoursesInstructing]
-    );
-    const publishedSubcourses = useMemo(
-        () => sortByDate(data?.me?.student?.subcoursesInstructing.filter((sub) => sub.published && !sub.cancelled && !pastOrCancelledSubcourses.includes(sub))),
-        [data?.me?.student?.subcoursesInstructing, pastOrCancelledSubcourses]
-    );
-    const languageCourses = useMemo(
-        () => sortByDate(data?.subcoursesPublic?.filter((subcourse) => subcourse.course.category === Course_Category_Enum.Language)),
-        [data?.subcoursesPublic]
-    );
-    const focusCourses = useMemo(
-        () => sortByDate(data?.subcoursesPublic?.filter((subcourse) => subcourse.course.category === Course_Category_Enum.Focus)),
-        [data?.subcoursesPublic]
-    );
-    const homeworkHelpCourses = useMemo(
-        () => sortByDate(data?.subcoursesPublic?.filter((subcourse) => subcourse.course.category === Course_Category_Enum.HomeworkHelp)),
-        [data?.subcoursesPublic]
-    );
-    const mentoringCourses = useMemo(() => sortByDate(data?.me.student?.subcoursesMentoring), [data?.me.student?.subcoursesMentoring]);
-
-    const revisionCourses = useMemo(
-        () =>
-            sortByDate(
-                data?.subcoursesPublic?.filter(
-                    (subcourse) =>
-                        subcourse.course.category !== Course_Category_Enum.Language &&
-                        subcourse.course.category !== Course_Category_Enum.Focus &&
-                        subcourse.course.category !== Course_Category_Enum.HomeworkHelp
-                )
-            ),
-        [data?.subcoursesPublic]
-    );
-
+    const navigate = useNavigate();
     const { trackEvent } = useMatomo();
-
     usePageTitle('Helfer Gruppe');
 
-    const showSuccess = useMemo(() => {
-        if (locState?.errors) {
-            return locState.errors.filter((error: CreateCourseError) => error === 'course' || error === 'subcourse').length === 0;
-        }
-        return false;
-    }, [locState?.errors]);
+    const {
+        tab: courseFilter,
+        setTab: setCourseFilter,
+        category: categoryFilter,
+        setCategory: setCategoryFilter,
+        subjects: subjectFilters,
+        setSubjects: setSubjectFilters,
+    } = useCourseListFilters(COURSE_FILTERS);
+    const [courseToDuplicate, setCourseToDuplicate] = useState<Subcourse>();
+    const [courseToDelete, setCourseToDelete] = useState<Subcourse>();
+
+    const { data: myData } = useQuery(myCoursesQuery);
+    const { data: currentAllData, previousData: previousAllData } = useQuery(allCoursesQuery, {
+        variables: {
+            categories: COURSE_CATEGORY_FILTERS[categoryFilter],
+            subjects: subjectFilters.length ? subjectFilters : undefined,
+        },
+        skip: courseFilter !== 'all',
+    });
+    // Keep showing the previous results while the filters are being applied
+    const allData = currentAllData ?? previousAllData;
+
+    const student = myData?.me.student;
+    const myCourses = useMemo(() => {
+        const courses = [...(student?.subcoursesInstructing ?? []), ...(student?.subcoursesMentoring ?? [])].filter(
+            (subcourse, index, all) => all.findIndex((it) => it.id === subcourse.id) === index
+        );
+        // Upcoming courses and drafts first (soonest first), then the past ones (latest first)
+        const current = courses.filter((it) => !isOver(it)).sort((a, b) => startOf(a) - startOf(b));
+        const past = courses.filter(isOver).sort((a, b) => startOf(b) - startOf(a));
+        return [...current, ...past];
+    }, [student]);
+
+    const location = useLocation();
+    const locationState = location.state as { errors?: CreateCourseError[]; wasEdited?: boolean } | null;
+    const hasCreationErrors = (locationState?.errors?.length ?? 0) > 0;
+    const showSuccess = !!locationState?.errors && !locationState.errors.some((error) => error === 'course' || error === 'subcourse');
+
+    const handleOnCourseFilterChange = (value: string) => setCourseFilter(value as typeof courseFilter);
+
+    const handleOnCreateCourse = () => {
+        trackEvent({
+            category: 'matching',
+            action: 'click-event',
+            name: 'Helfer Matching Gruppen – Kurs erstellen',
+            documentTitle: 'Matching Gruppen Lernunterstützung Kurs erstellen',
+        });
+        navigate('/create-course');
+    };
+
+    // The menu actions of a course the helper instructs or mentors
+    const getActions = (id: number) => {
+        const subcourse = myCourses.find((it) => it.id === id);
+        if (!subcourse) return {};
+        const { courseState, category } = subcourse.course;
+        return {
+            onDuplicate: category !== Course_Category_Enum.HomeworkHelp ? () => setCourseToDuplicate(subcourse as Subcourse) : undefined,
+            onEdit:
+                subcourse.canEdit.allowed && courseState !== Course_Coursestate_Enum.Denied
+                    ? () => navigate('/edit-course', { state: { subcourseId: subcourse.id } })
+                    : undefined,
+            onDelete: courseState === Course_Coursestate_Enum.Created ? () => setCourseToDelete(subcourse as Subcourse) : undefined,
+        };
+    };
+
+    const isLoading = !myData || (courseFilter === 'all' && !allData);
 
     return (
         <AsNavigationItem path="group">
             <WithNavigation
                 headerTitle={t('matching.group.helper.header')}
                 headerLeft={
-                    <Stack alignItems="center" direction="row">
+                    <div className="flex items-center">
                         <SwitchLanguageButton />
                         <NotificationAlert />
-                    </Stack>
+                    </div>
                 }
             >
-                <VStack paddingX={space['1']} marginX="auto" marginBottom={space['1']} maxWidth={ContainerWidth} width="100%">
+                <div className="mx-auto mb-4 flex w-full max-w-[1040px] flex-col">
                     <Breadcrumb />
-                    {loading && <CenterLoadingSpinner />}
+                    {isLoading && <CenterLoadingSpinner />}
+                    {!isLoading && (
+                        <div className="flex flex-col gap-4">
+                            <div className="flex flex-col justify-between gap-4 md:flex-row md:items-start">
+                                <Typography variant="h2" as="h1">
+                                    {t('matching.group.helper.header')}
+                                </Typography>
+                                {!student?.canCreateCourse.allowed && (
+                                    <div className="flex w-fit items-center gap-2 rounded-xl bg-indigo-50 p-2 text-primary">
+                                        <IconLockFilled aria-hidden size={20} className="shrink-0" />
+                                        <Typography variant="sm" className="text-subtle">
+                                            {t('matching.group.helper.notInstructor')}{' '}
+                                            <a href={COURSE_INFO_URL} target="_blank" rel="noreferrer" className="font-medium underline">
+                                                {t('matching.group.helper.moreInfo')}
+                                            </a>
+                                        </Typography>
+                                    </div>
+                                )}
+                            </div>
 
-                    {!loading && (
-                        <VStack space={space['1']}>
-                            <VStack space={space['0.5']} alignItems={'flex-start'} maxWidth={ContentContainerWidth}>
-                                <Heading>{t('matching.group.helper.title')}</Heading>
-                                <TruncatedText asChild maxLines={2}>
-                                    <Typography>{t('matching.group.helper.content')}</Typography>
-                                </TruncatedText>
-                            </VStack>
-                            <VStack>
-                                {locState && Object.keys(locState).length > 0 && (
+                            {showSuccess && (
+                                <Alert variant="success">
+                                    {locationState?.wasEdited
+                                        ? t('matching.group.helper.alert.successfulEditing')
+                                        : t('matching.group.helper.alert.successfulCreation')}
+                                </Alert>
+                            )}
+                            {hasCreationErrors &&
+                                locationState?.errors?.map((error) => (
+                                    <Alert key={error} variant="destructive">
+                                        {t(`course.error.${error}`)}
+                                    </Alert>
+                                ))}
+
+                            <div className="flex flex-col gap-2">
+                                <Tabs value={courseFilter} onValueChange={handleOnCourseFilterChange}>
+                                    <TabsList className="h-10 w-[349px] max-w-full rounded-md bg-primary-lighter p-1">
+                                        {COURSE_FILTERS.map((filter) => (
+                                            <TabsTrigger
+                                                key={filter}
+                                                value={filter}
+                                                className="h-8 flex-1 rounded-[3px] px-3 py-1.5 data-[state=active]:shadow-none"
+                                            >
+                                                {t(`matching.group.helper.filter.${filter}`)}
+                                            </TabsTrigger>
+                                        ))}
+                                    </TabsList>
+                                </Tabs>
+                                {courseFilter === 'all' && allData && (
                                     <>
-                                        {showSuccess && (
-                                            <AlertMessage
-                                                content={
-                                                    locState.wasEdited
-                                                        ? t('matching.group.helper.alert.successfulEditing')
-                                                        : t('matching.group.helper.alert.successfulCreation')
-                                                }
+                                        <CourseCategoryFilter value={categoryFilter} onChange={setCategoryFilter} />
+                                        {/* German courses all share the same subject, so filtering by it doesn't help */}
+                                        {categoryFilter !== 'language' && (
+                                            <CourseSubjectFilter
+                                                subjectCounts={allData.subcoursesForUser.subjectCounts}
+                                                value={subjectFilters}
+                                                onChange={setSubjectFilters}
                                             />
                                         )}
-                                        {(locState?.errors?.length > 0 && (
-                                            <>
-                                                {locState.errors.map((e) => (
-                                                    <AlertMessage content={t(`course.error.${e}`)} />
-                                                ))}
-                                            </>
-                                        )) || <></>}
                                     </>
                                 )}
-                            </VStack>
-                            <VStack space={space['1']}>
-                                <Stack direction={isMobile ? 'column' : 'row'} space={isMobile ? space['1'] : space['2']}>
-                                    <Button
-                                        width={ButtonContainer}
-                                        onPress={() => window.open('https://www.lern-fair.de/helfer/gruppen-kurse', '_blank')}
-                                        textAlign="center"
-                                        variant="outline"
-                                    >
-                                        {t('moreInfoButton')}
-                                    </Button>
-                                    <Button
-                                        width={ButtonContainer}
-                                        onPress={() => {
-                                            trackEvent({
-                                                category: 'matching',
-                                                action: 'click-event',
-                                                name: 'Helfer Matching Gruppen – Kurs erstellen',
-                                                documentTitle: 'Matching Gruppen Lernunterstützung Kurs erstellen',
-                                            });
-                                            navigate('/create-course');
-                                        }}
-                                    >
-                                        {t('matching.group.helper.button')}
-                                    </Button>
-                                </Stack>
-                            </VStack>
-                            <VStack space={space['5']} paddingY={space['1']}>
-                                <NavigationTabs
-                                    tabs={[
-                                        {
-                                            title: t('matching.group.helper.course.tabs.tab1.title'),
-                                            content: (
-                                                <>
-                                                    <CourseGroups
-                                                        currentCourses={publishedSubcourses as Subcourse[]}
-                                                        draftCourses={unpublishedOrDraftedSubcourses as Subcourse[]}
-                                                        pastCourses={pastOrCancelledSubcourses as Subcourse[]}
-                                                        homeworkHelpCourses={mentoringCourses as Subcourse[]}
-                                                        onPressDuplicate={(c) => setDuplicateCourse(c)}
-                                                        onPressDelete={(c) => setCourseToDelete(c)}
-                                                    />
-                                                </>
-                                            ),
-                                        },
-                                        {
-                                            title: t('matching.group.helper.course.tabs.tab2.title'),
-                                            content: (
-                                                <>
-                                                    <AllSubcourses
-                                                        languageCourses={languageCourses}
-                                                        courses={revisionCourses}
-                                                        focusCourses={focusCourses}
-                                                        homeworkHelpCourses={homeworkHelpCourses}
-                                                    />
-                                                </>
-                                            ),
-                                        },
-                                    ]}
-                                />
-                            </VStack>
-                        </VStack>
+                            </div>
+
+                            {courseFilter === 'all' && allData && (
+                                <div className="flex flex-col gap-2">
+                                    <Typography className="text-detail font-medium leading-[18px]">
+                                        {t('matching.group.helper.count.all', { count: allData.subcoursesForUser.total })}
+                                    </Typography>
+                                    {allData.subcoursesForUser.subcourses.length === 0 && (
+                                        <Typography className="text-subtle">{t('courseList.empty')}</Typography>
+                                    )}
+                                    <div className="flex flex-wrap justify-center gap-4 md:justify-start">
+                                        {allData.subcoursesForUser.subcourses.map((subcourse) => (
+                                            <SubcourseCard key={subcourse.id} subcourse={subcourse} {...getActions(subcourse.id)} />
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
+
+                            {courseFilter === 'mine' && (
+                                <div className="flex flex-col gap-2">
+                                    <Typography className="text-detail font-medium leading-[18px]">
+                                        {t('matching.group.helper.count.mine', { count: myCourses.length })}
+                                    </Typography>
+                                    <div className="flex flex-wrap justify-center gap-4 md:justify-start">
+                                        {/* On mobile the cards come first, on desktop the create card leads the row */}
+                                        <CreateCourseCard
+                                            onClick={handleOnCreateCourse}
+                                            className={myCourses.length > 0 ? 'order-last md:order-first' : undefined}
+                                        />
+                                        {myCourses.length === 0 && <CourseGuide />}
+                                        {myCourses.map((subcourse) => (
+                                            <SubcourseCard key={subcourse.id} subcourse={subcourse} {...getActions(subcourse.id)} />
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
+                        </div>
                     )}
-                </VStack>
+                </div>
                 <DeleteCourseModal isOpen={!!courseToDelete} onOpenChange={(isOpen) => !isOpen && setCourseToDelete(undefined)} subcourse={courseToDelete} />
                 <DuplicateCourseModal
-                    isOpen={!!duplicateCourse}
-                    onOpenChange={(isOpen) => !isOpen && setDuplicateCourse(undefined)}
-                    subcourse={duplicateCourse}
+                    isOpen={!!courseToDuplicate}
+                    onOpenChange={(isOpen) => !isOpen && setCourseToDuplicate(undefined)}
+                    subcourse={courseToDuplicate}
                 />
             </WithNavigation>
         </AsNavigationItem>
     );
 };
+
 export default StudentGroup;

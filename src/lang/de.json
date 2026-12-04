@@ -1453,6 +1453,18 @@
                 "header": "Gruppen-Kurse",
                 "title": "Angebote",
                 "content": "Auf dieser Seite findest du deine Kurse, Empfehlungen für dich und weitere Angebote. Du suchst etwas Spezielles? Dann nutze doch unsere Suchfunktion.",
+                "enrollmentLimit": "Du kannst dich bei max. {{count}} Kursen gleichzeitig anmelden.",
+                "grade": "Deine Jahrgangsstufe: <0>{{grade}}</0> <1>hier ändern</1>",
+                "filter": {
+                    "all": "Alle",
+                    "myGrade": "Meine Klassenstufe",
+                    "joined": "Angemeldet"
+                },
+                "count": {
+                    "all": "Alle Kurse ({{count}})",
+                    "myGrade": "Kurse für deine Klassenstufe ({{count}})",
+                    "joined": "Deine Kurse ({{count}})"
+                },
                 "tabs": {
                     "tab1": {
                         "title": "Meine Kurse"
@@ -1473,6 +1485,16 @@
                 "title": "Gruppen-Kurse",
                 "content": "In unseren Kursen hast du die Möglichkeit, mehreren Schüler*innen auf einmal zu helfen. Wir bieten verschiedene Kurs-Formate an: Nachhilfe-Kurse, Fokus-Kurse und 'Deutsch für Anfänger'.",
                 "button": "Kurs anlegen",
+                "notInstructor": "Du bist derzeit nicht als Kursleiter angemeldet.",
+                "moreInfo": "Mehr Informationen",
+                "filter": {
+                    "all": "Alle",
+                    "mine": "Meine Kurse"
+                },
+                "count": {
+                    "all": "Alle Kurse ({{count}})",
+                    "mine": "Alle meine Kurse ({{count}})"
+                },
                 "course": {
                     "tabs": {
                         "tab1": {
@@ -2511,5 +2533,84 @@
         "submitSuccessDescription": "Dein Feedback wurde gesendet",
         "skip": "Überspringen",
         "submit": "Feedback senden"
+    },
+    "courseCard": {
+        "status": {
+            "draft": "Entwurf",
+            "submitted": "In Prüfung",
+            "denied": "Abgelehnt",
+            "onHold": "Warteschleife",
+            "seatsAvailable": "Plätze frei",
+            "fewSeatsLeft": "{{count}} Plätze frei",
+            "oneSeatLeft": "1 Platz frei",
+            "full": "Ausgebucht (Warteliste offen)",
+            "ended": "Beendet",
+            "registrationClosed": "Anmeldung vorbei",
+            "cancelled": "Abgesagt",
+            "live": "Live",
+            "joined": "Angemeldet",
+            "onWaitinglist": "Auf Warteliste"
+        },
+        "category": {
+            "revision": "Nachhilfe-Kurs",
+            "language": "Deutsch-Kurs",
+            "focus": "Fokus-Kurs",
+            "homework_help": "Hausaufgabenhilfe",
+            "club": "Club",
+            "coaching": "Coaching"
+        },
+        "time": "{{start}} Uhr",
+        "timeRange": "{{start}} bis {{end}} Uhr",
+        "lectures_one": "{{count}} Lektion",
+        "lectures_other": "{{count}} Lektionen",
+        "currentLecture": "Lektion #{{current}} von {{count}}",
+        "seats_one": "{{count}} Platz",
+        "seats_other": "{{count}} Plätze",
+        "freeSeats_one": "{{count}} Platz frei",
+        "freeSeats_other": "{{count}} Plätze frei",
+        "grade": "{{grade}}. Klasse",
+        "gradeRange": "{{min}}. bis {{max}}. Klasse",
+        "actions": {
+            "duplicate": "Kurs kopieren",
+            "edit": "Kurs bearbeiten",
+            "delete": "Kurs löschen"
+        }
+    },
+    "courseList": {
+        "category": {
+            "all": "Alle",
+            "focus": "Fokus-Kurse",
+            "language": "Deutsch-Kurse",
+            "revision": "Nachhilfe-Kurse",
+            "homework_help": "Hausaufgabenhilfe"
+        },
+        "empty": "Hier gibt es gerade keine passenden Kurse.",
+        "create": {
+            "title": "Neuen Kurs erstellen",
+            "description": "Lege einen Kurs an und reiche ihn zur Prüfung ein"
+        },
+        "guide": {
+            "title": "So funktionieren deine Kurse",
+            "description": "Jeder Kurs bekommt eine Karte. Das Etikett oben links zeigt dir, wo dein Kurs gerade steht:",
+            "steps": {
+                "draft": {
+                    "title": "Kurs anlegen",
+                    "description": "Lege Titel, Beschreibung, Termine und Jahrgangsstufen fest. Den Entwurf kannst du jederzeit weiter bearbeiten."
+                },
+                "submitted": {
+                    "title": "Prüfung durch Lern-Fair",
+                    "description": "Sobald du den Kurs einreichst, schauen wir ihn uns an – meist innerhalb weniger Tage."
+                },
+                "published": {
+                    "title": "Veröffentlicht",
+                    "description": "Schüler*innen können sich jetzt anmelden. Das Etikett zeigt dir, wie viele Plätze noch frei sind."
+                },
+                "live": {
+                    "title": "Kurs durchführen",
+                    "description": "Während einer Lektion steht „Live“ auf der Karte. Über die Kursseite startest du das Treffen."
+                }
+            },
+            "actions": "Über das Menü oben rechts auf deinen Karten kannst du Kurse duplizieren, bearbeiten oder löschen."
+        }
     }
 }

@@ -1,0 +1,40 @@
+import { useSearchParams } from 'react-router-dom';
+import { Course_Subject_Enum } from '@/gql/graphql';
+import { COURSE_CATEGORY_FILTERS, CourseCategoryFilterValue } from '@/components/course/CourseCategoryFilter';
+
+const SUBJECTS = Object.values(Course_Subject_Enum) as string[];
+
+/**
+ * The tab, category and subjects of a course list, kept in the URL (e.g. `?tab=mine&category=revision&subjects=Mathematik`)
+ * so they are restored when the user comes back from a course page, reloads or opens a shared link.
+ * Default values are left out of the URL. Changing a filter replaces the history entry, so going back skips the filter changes.
+ */
+export const useCourseListFilters = <Tab extends string>(tabs: readonly Tab[]) => {
+    const [searchParams, setSearchParams] = useSearchParams();
+
+    const tabParam = searchParams.get('tab');
+    const tab = tabs.find((it) => it === tabParam) ?? tabs[0];
+    const categoryParam = searchParams.get('category');
+    const category: CourseCategoryFilterValue =
+        categoryParam && categoryParam in COURSE_CATEGORY_FILTERS ? (categoryParam as CourseCategoryFilterValue) : 'all';
+    const subjects = (searchParams.get('subjects')?.split(',') ?? []).filter((it) => SUBJECTS.includes(it)) as Course_Subject_Enum[];
+
+    const update = (next: { tab: Tab; category: CourseCategoryFilterValue; subjects: Course_Subject_Enum[] }) => {
+        const params = new URLSearchParams(searchParams);
+        const set = (key: string, value: string | undefined) => (value ? params.set(key, value) : params.delete(key));
+        set('tab', next.tab !== tabs[0] ? next.tab : undefined);
+        set('category', next.category !== 'all' ? next.category : undefined);
+        set('subjects', next.subjects.length ? next.subjects.join(',') : undefined);
+        setSearchParams(params, { replace: true });
+    };
+
+    return {
+        tab,
+        category,
+        subjects,
+        // A different tab or category starts with no subjects selected, as their subjects differ
+        setTab: (value: Tab) => update({ tab: value, category: 'all', subjects: [] }),
+        setCategory: (value: CourseCategoryFilterValue) => update({ tab, category: value, subjects: [] }),
+        setSubjects: (value: Course_Subject_Enum[]) => update({ tab, category, subjects: value }),
+    };
+};
