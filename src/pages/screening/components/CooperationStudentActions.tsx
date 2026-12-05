@@ -7,6 +7,7 @@ import { useContext, useState } from 'react';
 import { CooperationStudentsContext } from '../context/CooperationStudentsContext';
 import { Typography } from '@/components/Typography';
 import { gql } from '@/gql';
+import { AdminUserFlagType } from '@/gql/graphql';
 import { useMutation } from '@apollo/client';
 import { toast } from 'sonner';
 import type { CooperationStudent } from './CooperationStudentsTable';
@@ -23,7 +24,7 @@ const REMOVE_IS_FROM_COOPERATION_MUTATION = gql(`
 `);
 
 const CREATE_STUDENT_FLAG = gql(`
-    mutation CreateCooperationStudentFlags($userId: String!, $flag: String!) {
+    mutation CreateCooperationStudentFlags($userId: String!, $flag: AdminUserFlagType!) {
         adminUserFlagCreate(data:  {
            userId: $userId,
            flag: $flag
@@ -60,7 +61,7 @@ export const CooperationStudentActions = ({ student }: CooperationStudentActions
     };
 
     const onIdentificationControlledToggle = async () => {
-        const identificationControlledFlag = student.adminUserFlags.find((flag) => flag.flag === 'ID_CONTROLLED');
+        const identificationControlledFlag = student.adminUserFlags.find((flag) => flag.flag === AdminUserFlagType.IdControlled);
         if (identificationControlledFlag?.id) {
             await deleteCooperationStudentFlag({
                 variables: {
@@ -71,7 +72,7 @@ export const CooperationStudentActions = ({ student }: CooperationStudentActions
             await createCooperationStudentFlag({
                 variables: {
                     userId: `student/${student.id}`,
-                    flag: 'ID_CONTROLLED',
+                    flag: AdminUserFlagType.IdControlled,
                 },
             });
         }
@@ -81,7 +82,7 @@ export const CooperationStudentActions = ({ student }: CooperationStudentActions
     };
 
     const onBookmarkToggle = async () => {
-        const bookmarkFlag = student.adminUserFlags.find((flag) => flag.flag === 'BOOKMARKED');
+        const bookmarkFlag = student.adminUserFlags.find((flag) => flag.flag === AdminUserFlagType.Bookmarked);
         if (bookmarkFlag?.id) {
             await deleteCooperationStudentFlag({
                 variables: {
@@ -92,7 +93,7 @@ export const CooperationStudentActions = ({ student }: CooperationStudentActions
             await createCooperationStudentFlag({
                 variables: {
                     userId: `student/${student.id}`,
-                    flag: 'BOOKMARKED',
+                    flag: AdminUserFlagType.Bookmarked,
                 },
             });
         }
