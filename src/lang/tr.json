@@ -2507,5 +2507,8 @@
         "submitSuccessDescription": "Geri bildirimin gönderildi",
         "skip": "Atla",
         "submit": "Geri bildirim gönderin"
+    },
+    "calendarPreferences": {
+        "hint": "Bilinmesi gereken bir şey: Daha fazla zaman aralığı belirtirsen, ortak randevu bulmak daha kolay olur."
     }
 }

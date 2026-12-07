@@ -1,4 +1,7 @@
 {
+    "calendarPreferences": {
+        "hint": "Gut zu wissen: Wenn du mehr Zeiten angibst, ist es einfacher gemeinsame Termine zu finden."
+    },
     "email": "E-Mail",
     "password": "Passwort",
     "hallo": "Hallo",

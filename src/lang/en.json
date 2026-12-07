@@ -1,4 +1,7 @@
 {
+    "calendarPreferences": {
+        "hint": "Good to know: The more times you specify, the easier it is to find appointments that work for everyone."
+    },
     "appointment": {
         "toast": {
             "createOneAppointmentSuccess": "lecture has been successfully created and pupil has been informed by email.",
