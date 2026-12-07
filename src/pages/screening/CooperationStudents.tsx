@@ -15,6 +15,7 @@ import { toast } from 'sonner';
 import { IconCopy } from '@tabler/icons-react';
 import { getSemesters, isDateInRange, getSemesterRange } from '@/Utility';
 import { DateTime } from 'luxon';
+import { AdminUserFlagType } from '@/gql/graphql';
 
 const semesters = getSemesters();
 
@@ -46,8 +47,8 @@ const CooperationStudents = () => {
             const studentSemesterStart = student.internship?.startDate;
             const matchesCooperation = filters.cooperation === 'all' || student.cooperationID?.toString() === filters.cooperation;
             const flags = student.adminUserFlags.map((flag) => flag.flag);
-            const matchesBookmarked = !filters.bookmarked || (filters.bookmarked && flags.includes('BOOKMARKED'));
-            const matchesIdNotControlled = !filters.idNotControlled || (filters.idNotControlled && !flags.includes('ID_CONTROLLED'));
+            const matchesBookmarked = !filters.bookmarked || (filters.bookmarked && flags.includes(AdminUserFlagType.Bookmarked));
+            const matchesIdNotControlled = !filters.idNotControlled || (filters.idNotControlled && !flags.includes(AdminUserFlagType.IdControlled));
             const matchesCocNotSubmitted = !filters.cocNotSubmitted || (filters.cocNotSubmitted && !student.certificateOfConduct?.dateOfInspection);
             const isAnySemester = filters.semester === 'all' || !filters.semester;
             const matchesSemester = isAnySemester || isDateInRange(DateTime.fromISO(studentSemesterStart), getSemesterRange(filters.semester));
@@ -166,7 +167,9 @@ const CooperationStudents = () => {
                         </div>
                     </div>
                     <DataTable
-                        getTableRowClass={(row) => (row.adminUserFlags.map((flag) => flag.flag).includes('BOOKMARKED') ? 'bg-red-50 hover:bg-red-100' : '')}
+                        getTableRowClass={(row) =>
+                            row.adminUserFlags.map((flag) => flag.flag).includes(AdminUserFlagType.Bookmarked) ? 'bg-red-50 hover:bg-red-100' : ''
+                        }
                         config={{
                             data: filteredStudents.map((student) => ({
                                 ...student,
