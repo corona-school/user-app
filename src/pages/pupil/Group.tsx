@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
-import { useQuery } from '@apollo/client';
-import { IconInfoCircleFilled } from '@tabler/icons-react';
+import { useMutation, useQuery } from '@apollo/client';
+import { toast } from 'sonner';
+import { IconInfoCircleFilled, IconLockFilled } from '@tabler/icons-react';
 import { gql } from '@/gql';
+import { Learning_Offer_Constraints_Enum } from '@/gql/graphql';
 import WithNavigation from '@/components/WithNavigation';
 import NotificationAlert from '@/components/notifications/NotificationAlert';
 import AsNavigationItem from '@/components/AsNavigationItem';
@@ -18,12 +19,14 @@ import { CourseSubjectFilter } from '@/components/course/CourseSubjectFilter';
 import { formatGradeRange } from '@/components/course/courseCardHelpers';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { useCourseListFilters } from '@/hooks/useCourseListFilters';
+import { EditGradeModal } from '@/modals/EditGradeModal';
 
 const query = gql(`
     query PupilSubcourseOverview($categories: [course_category_enum!], $subjects: [course_subject_enum!], $grade: Int, $onlyKnown: Boolean) {
         me {
             pupil {
                 gradeAsInt
+                learningOfferConstraints
                 canJoinSubcourses {
                     allowed
                     reason
@@ -81,6 +84,12 @@ const query = gql(`
     }
 `);
 
+const updateGradeMutation = gql(`
+    mutation PupilGroupUpdateGrade($grade: Int!) {
+        meUpdate(update: { pupil: { gradeAsInt: $grade } })
+    }
+`);
+
 const COURSE_FILTERS = ['all', 'myGrade', 'joined'] as const;
 
 const PupilGroup = () => {
@@ -96,6 +105,8 @@ const PupilGroup = () => {
         setSubjects: setSubjectFilters,
     } = useCourseListFilters(COURSE_FILTERS);
     const [grade, setGrade] = useState<number>();
+    const [isEditGradeOpen, setIsEditGradeOpen] = useState(false);
+    const [updateGrade] = useMutation(updateGradeMutation);
 
     const { data: currentData, previousData } = useQuery(query, {
         variables: {
@@ -110,7 +121,19 @@ const PupilGroup = () => {
     const data = currentData ?? previousData;
 
     const enrollmentLimit = data?.me.pupil?.canJoinSubcourses.limit;
+    const onlyDazCourses = !!data?.me.pupil?.learningOfferConstraints.includes(Learning_Offer_Constraints_Enum.OnlyDazCourses);
     const subcourses = data?.subcoursesForUser.subcourses ?? [];
+
+    const handleOnGradeChange = async (newGrade: number) => {
+        if (newGrade === grade) return;
+        try {
+            await updateGrade({ variables: { grade: newGrade } });
+            // Changing the grade variable refetches the courses for the new grade
+            setGrade(newGrade);
+        } catch (error) {
+            toast.error(t('error'));
+        }
+    };
 
     const handleOnCourseFilterChange = (value: string) => setCourseFilter(value as typeof courseFilter);
 
@@ -127,20 +150,32 @@ const PupilGroup = () => {
             >
                 {!data && <CenterLoadingSpinner />}
                 {data && (
-                    <div className="mx-auto mb-4 flex w-full max-w-[1040px] flex-col">
+                    <div className="mb-4 flex w-full max-w-[1040px] flex-col">
                         <Breadcrumb />
                         <div className="flex flex-col gap-4">
                             <div className="flex flex-col gap-4">
-                                <div className="flex flex-col justify-between gap-2 md:flex-row md:items-start">
-                                    <Typography variant="h2" as="h1">
+                                <div className="flex flex-col justify-between gap-2 md:flex-row md:flex-wrap md:items-start">
+                                    <Typography variant="h2" as="h1" className="md:shrink-0">
                                         {t('matching.group.pupil.header')}
                                     </Typography>
-                                    {!!enrollmentLimit && (
-                                        <div className="flex w-fit items-center gap-2 rounded-xl bg-amber-100 p-2 text-primary">
-                                            <IconInfoCircleFilled aria-hidden size={20} className="shrink-0" />
-                                            <Typography variant="sm" className="text-subtle">
-                                                {t('matching.group.pupil.enrollmentLimit', { count: enrollmentLimit })}
-                                            </Typography>
+                                    {(!!enrollmentLimit || onlyDazCourses) && (
+                                        <div className="flex flex-col gap-1 md:items-end">
+                                            {!!enrollmentLimit && (
+                                                <div className="flex w-fit items-center gap-2 rounded-xl bg-amber-100 p-2 text-primary">
+                                                    <IconInfoCircleFilled aria-hidden size={20} className="shrink-0" />
+                                                    <Typography variant="sm" className="text-subtle">
+                                                        {t('matching.group.pupil.enrollmentLimit', { count: enrollmentLimit })}
+                                                    </Typography>
+                                                </div>
+                                            )}
+                                            {onlyDazCourses && (
+                                                <div className="flex w-fit items-center gap-2 rounded-xl bg-indigo-50 p-2 text-primary">
+                                                    <IconLockFilled aria-hidden size={20} className="shrink-0" />
+                                                    <Typography variant="sm" className="text-subtle">
+                                                        {t('matching.group.pupil.onlyDazCourses')}
+                                                    </Typography>
+                                                </div>
+                                            )}
                                         </div>
                                     )}
                                 </div>
@@ -164,7 +199,10 @@ const PupilGroup = () => {
                                                 <Trans
                                                     i18nKey="matching.group.pupil.grade"
                                                     values={{ grade: formatGradeRange(grade, grade) }}
-                                                    components={[<span className="font-semibold" />, <Link to="/change-setting/class" className="underline" />]}
+                                                    components={[
+                                                        <span className="font-semibold" />,
+                                                        <button type="button" onClick={() => setIsEditGradeOpen(true)} className="underline" />,
+                                                    ]}
                                                 />
                                             </Typography>
                                         )}
@@ -195,6 +233,7 @@ const PupilGroup = () => {
                         </div>
                     </div>
                 )}
+                {grade && <EditGradeModal grade={grade} isOpen={isEditGradeOpen} onOpenChange={setIsEditGradeOpen} onSave={handleOnGradeChange} />}
             </WithNavigation>
         </AsNavigationItem>
     );

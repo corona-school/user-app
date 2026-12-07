@@ -1454,6 +1454,7 @@
                 "title": "Angebote",
                 "content": "Auf dieser Seite findest du deine Kurse, Empfehlungen für dich und weitere Angebote. Du suchst etwas Spezielles? Dann nutze doch unsere Suchfunktion.",
                 "enrollmentLimit": "Du kannst dich bei max. {{count}} Kursen gleichzeitig anmelden.",
+                "onlyDazCourses": "Du kannst nur bei Deutsch als Zweitsprache-Kursen mitmachen.",
                 "grade": "Deine Jahrgangsstufe: <0>{{grade}}</0> <1>hier ändern</1>",
                 "filter": {
                     "all": "Alle",

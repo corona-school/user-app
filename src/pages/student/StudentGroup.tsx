@@ -279,7 +279,7 @@ const StudentGroup = () => {
                     </div>
                 }
             >
-                <div className="mx-auto mb-4 flex w-full max-w-[1040px] flex-col">
+                <div className="mb-4 flex w-full max-w-[1040px] flex-col">
                     <Breadcrumb />
                     {isLoading && <CenterLoadingSpinner />}
                     {!isLoading && (

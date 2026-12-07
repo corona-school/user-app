@@ -1,8 +1,8 @@
 import { Button } from '@/components/Button';
 import { BaseModalProps, Modal, ModalFooter, ModalHeader, ModalTitle } from '@/components/Modal';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { GradeSelector } from '../../components/GradeSelector';
+import { GradeSelector } from '@/components/GradeSelector';
 
 interface EditGradeModalProps extends BaseModalProps {
     grade: number;
@@ -13,6 +13,11 @@ export function EditGradeModal({ grade, onOpenChange, isOpen, onSave }: EditGrad
     const [selectedGrade, setSelectedGrade] = useState(grade);
     const { t } = useTranslation();
 
+    // Start from the current grade each time the modal opens, so a cancelled choice isn't kept
+    useEffect(() => {
+        if (isOpen) setSelectedGrade(grade);
+    }, [isOpen, grade]);
+
     const handleOnSave = async () => {
         onSave(selectedGrade);
         onOpenChange(false);
@@ -20,7 +25,7 @@ export function EditGradeModal({ grade, onOpenChange, isOpen, onSave }: EditGrad
     return (
         <Modal onOpenChange={onOpenChange} isOpen={isOpen} size="lg">
             <ModalHeader>
-                <ModalTitle>Klasse bearbeiten</ModalTitle>
+                <ModalTitle>{t('profile.SchoolClass.single.header')}</ModalTitle>
             </ModalHeader>
             <div className="flex justify-center">
                 <GradeSelector

@@ -1365,6 +1365,7 @@
                 "title": "Offers",
                 "content": "On this page you will find your courses, recommendations for you and other offers. Looking for something special? Then use our search function.",
                 "enrollmentLimit": "You can join up to {{count}} courses at the same time.",
+                "onlyDazCourses": "You can only join German as a second language courses.",
                 "grade": "Your grade: <0>{{grade}}</0> <1>change here</1>",
                 "filter": {
                     "all": "All",
