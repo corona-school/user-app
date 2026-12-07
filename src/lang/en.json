@@ -1553,6 +1553,10 @@
                 "tagsLabel": "Tags",
                 "detailsContent": "For which grades is the course suitable?",
                 "classRange": "{{minRange}} - {{maxRange}}",
+                "wideGradeRange": {
+                    "title": "Wide range selected",
+                    "description": "Your course is open to {{grades}} grades. A narrower range fits the participants' level better – and gets booked more often."
+                },
                 "otherHeadline": "Other",
                 "otherOptionStart": "pupils can register after the first course date",
                 "otherProspects": "Prospects",

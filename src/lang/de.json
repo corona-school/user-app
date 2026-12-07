@@ -1680,6 +1680,10 @@
                 "tagsTooltip": "Du kannst ein Thema auswählen, das zu deinem Kurs passt.",
                 "detailsContent": "Jahrgangsstufe",
                 "classRange": "{{minRange}} - {{maxRange}}",
+                "wideGradeRange": {
+                    "title": "Große Spanne ausgewählt",
+                    "description": "Dein Kurs ist für {{grades}} Jahrgangsstufen geöffnet. Bei einer engeren Auswahl passt der Kurs besser zum Lernstand der Teilnehmenden – und wird häufiger gebucht."
+                },
                 "maxMembersTooltip": "Wähle die maximale Anzahl Teilnehmer*innen aus. Trage hier lieber mehr ein – erfahrungsgemäß erscheinen rund 50% der Angemeldeten nicht.",
                 "customMembersCount": "Eigene",
                 "otherHeadline": "Einstellungen",
