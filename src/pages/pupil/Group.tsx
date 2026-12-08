@@ -108,10 +108,13 @@ const PupilGroup = () => {
     const [isEditGradeOpen, setIsEditGradeOpen] = useState(false);
     const [updateGrade] = useMutation(updateGradeMutation);
 
+    // Pupils only join a few courses, so filtering them doesn't help
+    const showFilters = courseFilter !== 'joined';
+
     const { data: currentData, previousData } = useQuery(query, {
         variables: {
-            categories: COURSE_CATEGORY_FILTERS[categoryFilter],
-            subjects: subjectFilters.length ? subjectFilters : undefined,
+            categories: showFilters ? COURSE_CATEGORY_FILTERS[categoryFilter] : undefined,
+            subjects: showFilters && subjectFilters.length ? subjectFilters : undefined,
             grade: courseFilter === 'myGrade' ? grade : undefined,
             onlyKnown: courseFilter === 'joined' || undefined,
         },
@@ -207,9 +210,9 @@ const PupilGroup = () => {
                                             </Typography>
                                         )}
                                     </div>
-                                    <CourseCategoryFilter value={categoryFilter} onChange={setCategoryFilter} />
+                                    {showFilters && <CourseCategoryFilter value={categoryFilter} onChange={setCategoryFilter} />}
                                     {/* German courses all share the same subject, so filtering by it doesn't help */}
-                                    {categoryFilter !== 'language' && (
+                                    {showFilters && categoryFilter !== 'language' && (
                                         <CourseSubjectFilter
                                             subjectCounts={data.subcoursesForUser.subjectCounts}
                                             value={subjectFilters}
