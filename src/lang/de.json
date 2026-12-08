@@ -2561,7 +2561,7 @@
             "coaching": "Coaching"
         },
         "time": "{{start}} Uhr",
-        "timeRange": "{{start}} bis {{end}} Uhr",
+        "timeRange": "{{start}}-{{end}}",
         "lectures_one": "{{count}} Lektion",
         "lectures_other": "{{count}} Lektionen",
         "currentLecture": "Lektion #{{current}} von {{count}}",
