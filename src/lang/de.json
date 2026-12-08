@@ -829,8 +829,8 @@
         "SchoolClass": {
             "label": "Klasse",
             "single": {
-                "header": "Schulklasse ändern",
-                "title": "Gewählte Schulklasse",
+                "header": "Jahrgangsstufe ändern",
+                "title": "Gewählte Jahrgangsstufe",
                 "others": "Weitere Klassen",
                 "optional": {
                     "label": "Andere Klasse",
@@ -2562,6 +2562,12 @@
         },
         "time": "{{start}} Uhr",
         "timeRange": "{{start}}-{{end}}",
+        "homeworkHelp": {
+            "subjects": "alle Fächer",
+            "schedule": "Immer Mo, Di, Mi, Do 17h–18h",
+            "grades": "alle Klassen",
+            "instructors": "wechselnde Lernpartner"
+        },
         "lectures_one": "{{count}} Lektion",
         "lectures_other": "{{count}} Lektionen",
         "currentLecture": "Lektion #{{current}} von {{count}}",

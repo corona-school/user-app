@@ -2562,6 +2562,12 @@
         },
         "time": "{{start}}",
         "timeRange": "{{start}}-{{end}}",
+        "homeworkHelp": {
+            "subjects": "all subjects",
+            "schedule": "Every Mon, Tue, Wed, Thu 5pm–6pm",
+            "grades": "all grades",
+            "instructors": "changing study partners"
+        },
         "lectures_one": "{{count}} lesson",
         "lectures_other": "{{count}} lessons",
         "currentLecture": "Lesson #{{current}} of {{count}}",

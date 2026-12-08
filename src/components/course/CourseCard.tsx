@@ -78,6 +78,9 @@ export const CourseCard = ({
     const showSeats = maxParticipants !== undefined && !(hasStarted && hideZeroFreeSeats && freeSeats === 0);
     const gradeRange = formatGradeRange(minGrade, maxGrade);
     const showMenu = hasCourseCardMenuActions({ onDuplicate, onEdit, onDelete });
+    // Homework help always takes place at the same times, for all subjects and grades, with changing helpers
+    const isHomeworkHelp = category === Course_Category_Enum.HomeworkHelp;
+    const cardTags = isHomeworkHelp ? [t('courseCard.homeworkHelp.subjects')] : tags;
 
     const handleClick = () => {
         if (!onClick) return;
@@ -113,7 +116,7 @@ export const CourseCard = ({
             </div>
 
             <div className="flex w-full flex-col gap-4 px-4">
-                {startDate && (
+                {startDate && !isHomeworkHelp && (
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                         <CourseCardDetail icon={IconCalendarEvent} emphasized>
                             {startDate.toLocaleString({ weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}
@@ -126,10 +129,10 @@ export const CourseCard = ({
                     </div>
                 )}
 
-                {(category || tags.length > 0) && (
+                {(category || cardTags.length > 0) && (
                     <div className="flex flex-wrap gap-1">
                         {category && <CourseTag variant="category">{t(`courseCard.category.${category}`)}</CourseTag>}
-                        {tags.map((tag) => (
+                        {cardTags.map((tag) => (
                             <CourseTag key={tag} variant="subject">
                                 {tag}
                             </CourseTag>
@@ -139,30 +142,39 @@ export const CourseCard = ({
 
                 <h3 className="line-clamp-3 min-h-[66px] text-base font-semibold leading-[21.6px] tracking-[-0.08px] [overflow-wrap:anywhere]">{title}</h3>
 
-                <div className="flex flex-col gap-2">
-                    {(lectureCount !== undefined || showSeats) && (
-                        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                            {lectureCount !== undefined && (
-                                <CourseCardDetail icon={IconRefreshDot}>
-                                    {hasStarted
-                                        ? t('courseCard.currentLecture', { current: currentLecture, count: lectureCount })
-                                        : t('courseCard.lectures', { count: lectureCount })}
-                                </CourseCardDetail>
-                            )}
-                            {showSeats && (
-                                <CourseCardDetail icon={IconUsersGroup}>
-                                    {hasStarted ? t('courseCard.freeSeats', { count: freeSeats }) : t('courseCard.seats', { count: maxParticipants })}
-                                </CourseCardDetail>
-                            )}
-                        </div>
-                    )}
-                    {gradeRange && <CourseCardDetail icon={IconTargetArrow}>{gradeRange}</CourseCardDetail>}
-                    {instructors.length > 0 && (
-                        <CourseCardDetail icon={IconSchool} truncate>
-                            {instructors.join(', ')}
-                        </CourseCardDetail>
-                    )}
-                </div>
+                {isHomeworkHelp && (
+                    <div className="flex flex-col gap-2">
+                        <CourseCardDetail icon={IconRefreshDot}>{t('courseCard.homeworkHelp.schedule')}</CourseCardDetail>
+                        <CourseCardDetail icon={IconTargetArrow}>{t('courseCard.homeworkHelp.grades')}</CourseCardDetail>
+                        <CourseCardDetail icon={IconSchool}>{t('courseCard.homeworkHelp.instructors')}</CourseCardDetail>
+                    </div>
+                )}
+                {!isHomeworkHelp && (
+                    <div className="flex flex-col gap-2">
+                        {(lectureCount !== undefined || showSeats) && (
+                            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                                {lectureCount !== undefined && (
+                                    <CourseCardDetail icon={IconRefreshDot}>
+                                        {hasStarted
+                                            ? t('courseCard.currentLecture', { current: currentLecture, count: lectureCount })
+                                            : t('courseCard.lectures', { count: lectureCount })}
+                                    </CourseCardDetail>
+                                )}
+                                {showSeats && (
+                                    <CourseCardDetail icon={IconUsersGroup}>
+                                        {hasStarted ? t('courseCard.freeSeats', { count: freeSeats }) : t('courseCard.seats', { count: maxParticipants })}
+                                    </CourseCardDetail>
+                                )}
+                            </div>
+                        )}
+                        {gradeRange && <CourseCardDetail icon={IconTargetArrow}>{gradeRange}</CourseCardDetail>}
+                        {instructors.length > 0 && (
+                            <CourseCardDetail icon={IconSchool} truncate>
+                                {instructors.join(', ')}
+                            </CourseCardDetail>
+                        )}
+                    </div>
+                )}
             </div>
         </article>
     );
