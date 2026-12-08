@@ -2585,7 +2585,7 @@
             "revision": "Tutoring courses",
             "homework_help": "Homework help"
         },
-        "empty": "There are no matching courses right now.",
+        "empty": "There are no courses here right now. Check back later.",
         "create": {
             "title": "Create a new course",
             "description": "Set up a course and submit it for review"

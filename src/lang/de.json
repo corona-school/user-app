@@ -2585,7 +2585,7 @@
             "revision": "Nachhilfe-Kurse",
             "homework_help": "Hausaufgabenhilfe"
         },
-        "empty": "Hier gibt es gerade keine passenden Kurse.",
+        "empty": "Hier gibt es gerade keinen Kurs. Schau später nochmal vorbei.",
         "create": {
             "title": "Neuen Kurs erstellen",
             "description": "Lege einen Kurs an und reiche ihn zur Prüfung ein"
