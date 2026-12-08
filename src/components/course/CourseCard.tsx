@@ -116,7 +116,7 @@ export const CourseCard = ({
             </div>
 
             <div className="flex w-full flex-col gap-4 px-4">
-                {startDate && !isHomeworkHelp && (
+                {startDate && (
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                         <CourseCardDetail icon={IconCalendarEvent} emphasized>
                             {startDate.toLocaleString({ weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}
