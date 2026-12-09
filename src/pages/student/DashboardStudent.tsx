@@ -1,6 +1,6 @@
 import { Heading, useTheme, VStack, useBreakpointValue, Stack } from 'native-base';
 import { useMemo } from 'react';
-import AppointmentCard from '../../widgets/AppointmentCard';
+import { SubcourseCard } from '@/components/course/SubcourseCard';
 import HSection from '../../widgets/HSection';
 import CTACard from '../../widgets/CTACard';
 import BarrierIcon from '../../assets/icons/barrier-block_green.svg';
@@ -11,11 +11,9 @@ import { useTranslation } from 'react-i18next';
 import { useQuery } from '@apollo/client';
 import BooksIcon from '../../assets/icons/lernfair/lf-books.svg';
 import { DateTime } from 'luxon';
-import { getTrafficStatus, getTrafficStatusText } from '../../Utility';
 import { useMatomo } from '@jonkoops/matomo-tracker-react';
 import CenterLoadingSpinner from '../../components/CenterLoadingSpinner';
 import AsNavigationItem from '../../components/AsNavigationItem';
-import CSSWrapper from '../../components/CSSWrapper';
 import AlertMessage from '../../widgets/AlertMessage';
 import ImportantInformation from '../../widgets/ImportantInformation';
 import { gql } from './../../gql';
@@ -54,16 +52,23 @@ const query = gql(`
                     maxParticipants
                     published
                     cancelled
+                    joinAfterStart
                     lectures {
+                        start
+                        duration
+                    }
+                    firstLecture {
                         start
                         duration
                     }
                     nextLecture {
                         start
+                        duration
                     }
                     course {
                         name
-                        description
+                        category
+                        subject
                         courseState
                         tags {
                             name
@@ -275,46 +280,29 @@ const DashboardStudent: React.FC<Props> = () => {
                                     marginBottom={space['1.5']}
                                     scrollable={false}
                                 >
-                                    <CSSWrapper className="course-list__wrapper">
+                                    <div className="flex flex-wrap justify-center gap-4 md:justify-start">
                                         {sortedPublishedSubcourses.length > 0 ? (
-                                            sortedPublishedSubcourses.slice(0, 4).map((sub, index) => {
-                                                if (!sub.nextLecture) return <></>;
-                                                return (
-                                                    <AppointmentCard
-                                                        key={index}
-                                                        subcourseId={sub.id}
-                                                        description={sub.course.description}
-                                                        tags={sub.course.tags}
-                                                        dateNextLecture={sub?.nextLecture?.start ?? undefined}
-                                                        image={sub.course.image?.url || ''}
-                                                        title={sub.course.name}
-                                                        countCourse={sub.lectures.length}
-                                                        maxParticipants={sub.maxParticipants}
-                                                        participantsCount={sub.participantsCount}
-                                                        minGrade={sub.minGrade}
-                                                        maxGrade={sub.maxGrade}
-                                                        statusText={getTrafficStatusText(sub)}
-                                                        showCourseTraffic
-                                                        showSchoolclass
-                                                        showStatus
-                                                        trafficLightStatus={getTrafficStatus(sub?.participantsCount || 0, sub?.maxParticipants || 0)}
-                                                        onPressToCourse={() => {
+                                            sortedPublishedSubcourses
+                                                .slice(0, 3)
+                                                .filter((sub) => sub.nextLecture)
+                                                .map((sub) => (
+                                                    <SubcourseCard
+                                                        key={sub.id}
+                                                        subcourse={sub}
+                                                        onClick={() =>
                                                             trackEvent({
                                                                 category: 'dashboard',
                                                                 action: 'click-event',
                                                                 name: 'Helfer Dashboard Kachelklick  ' + sub.course.name,
                                                                 documentTitle: 'Helfer Dashboard – Meine Kurse  ' + sub.course.name,
-                                                            });
-
-                                                            navigate(`/single-course/${sub.id}`);
-                                                        }}
+                                                            })
+                                                        }
                                                     />
-                                                );
-                                            })
+                                                ))
                                         ) : (
                                             <AlertMessage content={t('course.empty.nocourses')} />
                                         )}
-                                    </CSSWrapper>
+                                    </div>
                                 </HSection>
                             )}
                             {!data?.me?.student?.canRequestMatch?.allowed && data?.me?.student?.canRequestMatch?.reason && (

@@ -16,10 +16,10 @@ import NotificationAlert from '../../../components/notifications/NotificationAle
 import CenterLoadingSpinner from '../../../components/CenterLoadingSpinner';
 import { useUser } from '../../../hooks/useApollo';
 import { createStudentScreeningLink } from '../../../helper/screening-helper';
-import { getTrafficStatus, getTrafficStatusText, sortByDate } from '@/Utility';
+import { sortByDate } from '@/Utility';
 import { Course_Category_Enum } from '@/gql/graphql';
 import { Typography } from '@/components/Typography';
-import AppointmentCard from '@/widgets/AppointmentCard';
+import { SubcourseCard } from '@/components/course/SubcourseCard';
 import { useNavigate } from 'react-router-dom';
 import { useJoinCourseAsMentor } from '@/hooks/useJoinCourseAsMentor';
 import { Alert } from '@/components/Alert';
@@ -66,6 +66,7 @@ const HOMEWORK_HELP_COURSES = gql(`
                     default
                 }
                 category
+                subject
                 tags {
                     id
                     name
@@ -151,32 +152,7 @@ const GroupOnboarding: React.FC<OnboardingProps> = ({ canRequest = false, waitFo
                                         <Typography variant="h4" className="mb-4">
                                             {t('dashboard.homeworkhelp.title')}
                                         </Typography>
-                                        <AppointmentCard
-                                            subcourseId={homeworkHelpSubcourse.id}
-                                            description={homeworkHelpSubcourse.course.description}
-                                            tags={[]}
-                                            dateNextLecture={homeworkHelpSubcourse.nextLecture?.start}
-                                            image={homeworkHelpSubcourse.course.image?.url ?? undefined}
-                                            title={homeworkHelpSubcourse.course.name}
-                                            countCourse={homeworkHelpSubcourse.lectures.length}
-                                            maxParticipants={homeworkHelpSubcourse.maxParticipants}
-                                            participantsCount={homeworkHelpSubcourse.participantsCount}
-                                            minGrade={homeworkHelpSubcourse.minGrade}
-                                            maxGrade={homeworkHelpSubcourse.maxGrade}
-                                            statusText={getTrafficStatusText(homeworkHelpSubcourse)}
-                                            isFullHeight
-                                            showCourseTraffic
-                                            courseCategory={homeworkHelpSubcourse.course.category}
-                                            duration={homeworkHelpSubcourse?.nextLecture?.duration ?? undefined}
-                                            trafficLightStatus={getTrafficStatus(
-                                                homeworkHelpSubcourse.participantsCount || 0,
-                                                homeworkHelpSubcourse.maxParticipants || 0
-                                            )}
-                                            onPressToCourse={() =>
-                                                homeworkHelpSubcourse.isMentor ? navigate(`/single-course/${homeworkHelpSubcourse.id}`) : joinAsMentor()
-                                            }
-                                            showSchoolclass
-                                        />
+                                        <SubcourseCard subcourse={homeworkHelpSubcourse} />
                                     </div>
                                 )}
                             </div>
