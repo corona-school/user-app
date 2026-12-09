@@ -34,6 +34,8 @@ interface SubcourseCardProps {
     subcourse: SubcourseCardData;
     // Pupils don't see the free seats once there are none left
     hideZeroFreeSeats?: boolean;
+    // Called before navigating to the course page, e.g. to track the click
+    onClick?: () => void;
     onDuplicate?: () => void;
     onEdit?: () => void;
     onDelete?: () => void;
@@ -42,7 +44,7 @@ interface SubcourseCardProps {
 /**
  * CourseCard filled from a subcourse, linking to its course page
  */
-export const SubcourseCard = ({ subcourse, hideZeroFreeSeats, onDuplicate, onEdit, onDelete }: SubcourseCardProps) => {
+export const SubcourseCard = ({ subcourse, hideZeroFreeSeats, onClick, onDuplicate, onEdit, onDelete }: SubcourseCardProps) => {
     const navigate = useNavigate();
     const { course } = subcourse;
     const subjectLabel = getCourseSubjectLabel(course.subject);
@@ -67,7 +69,10 @@ export const SubcourseCard = ({ subcourse, hideZeroFreeSeats, onDuplicate, onEdi
             minGrade={subcourse.minGrade ?? undefined}
             maxGrade={subcourse.maxGrade ?? undefined}
             instructors={(subcourse.instructors ?? []).map((instructor) => `${instructor.firstname} ${instructor.lastname}`)}
-            onClick={() => navigate(`/single-course/${subcourse.id}`)}
+            onClick={() => {
+                onClick?.();
+                navigate(`/single-course/${subcourse.id}`);
+            }}
             onDuplicate={onDuplicate}
             onEdit={onEdit}
             onDelete={onDelete}
