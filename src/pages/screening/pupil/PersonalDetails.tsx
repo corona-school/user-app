@@ -11,7 +11,7 @@ import { asTranslationKey } from '@/helper/string-helper';
 import { useRoles } from '@/hooks/useApollo';
 import { PupilForScreening } from '@/types';
 import { getGradeLabel, MIN_AGE_PUPIL } from '@/Utility';
-import { EditGradeModal } from '@/widgets/screening/EditGradeModal';
+import { EditGradeModal } from '@/modals/EditGradeModal';
 import { EditLanguagesModal } from '@/widgets/screening/EditLanguagesModal';
 import { EditSubjectsModal } from '@/widgets/screening/EditSubjectsModal';
 import { useMutation } from '@apollo/client';

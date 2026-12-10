@@ -1,311 +1,245 @@
-import { Heading, useTheme, VStack, useBreakpointValue, Stack } from 'native-base';
-import { useTranslation } from 'react-i18next';
-import WithNavigation from '../../components/WithNavigation';
-import NotificationAlert from '../../components/notifications/NotificationAlert';
-import NavigationTabs from '../../components/NavigationTabs';
-import { useCallback, useMemo } from 'react';
-import AsNavigationItem from '../../components/AsNavigationItem';
-import SearchBar from '../../components/SearchBar';
-import CenterLoadingSpinner from '../../components/CenterLoadingSpinner';
-import { useQuery } from '@apollo/client';
-import { gql } from '../../gql';
-import { sortByDate } from '../../Utility';
-import MySubcourses from './MySubcourses';
-import AllSubcourses from '../subcourse/AllSubcourses';
-import { Course_Category_Enum } from '../../gql/graphql';
-import SwitchLanguageButton from '../../components/SwitchLanguageButton';
+import { useState } from 'react';
+import { Trans, useTranslation } from 'react-i18next';
+import { useMutation, useQuery } from '@apollo/client';
+import { toast } from 'sonner';
+import { IconInfoCircleFilled, IconLockFilled } from '@tabler/icons-react';
+import { gql } from '@/gql';
+import { Learning_Offer_Constraints_Enum } from '@/gql/graphql';
+import WithNavigation from '@/components/WithNavigation';
+import NotificationAlert from '@/components/notifications/NotificationAlert';
+import AsNavigationItem from '@/components/AsNavigationItem';
+import CenterLoadingSpinner from '@/components/CenterLoadingSpinner';
+import SwitchLanguageButton from '@/components/SwitchLanguageButton';
 import { Breadcrumb } from '@/components/Breadcrumb';
-import TruncatedText from '@/components/TruncatedText';
 import { Typography } from '@/components/Typography';
+import { Tabs, TabsList, TabsTrigger } from '@/components/Panels';
+import { SubcourseCard } from '@/components/course/SubcourseCard';
+import { COURSE_CATEGORY_FILTERS, CourseCategoryFilter } from '@/components/course/CourseCategoryFilter';
+import { CourseSubjectFilter } from '@/components/course/CourseSubjectFilter';
+import { formatGradeRange } from '@/components/course/courseCardHelpers';
 import { usePageTitle } from '@/hooks/usePageTitle';
-
-type Props = {};
+import { useCourseListFilters } from '@/hooks/useCourseListFilters';
+import { EditGradeModal } from '@/modals/EditGradeModal';
 
 const query = gql(`
-    query PupilSubcourseOverview($search: String) {
+    query PupilSubcourseOverview($categories: [course_category_enum!], $subjects: [course_subject_enum!], $grade: Int, $onlyKnown: Boolean) {
         me {
             pupil {
+                gradeAsInt
+                learningOfferConstraints
                 canJoinSubcourses {
                     allowed
                     reason
                     limit
                 }
-                subcoursesJoined(search: $search, excludePast: true) {
-                    id
-                    minGrade
-                    maxGrade
-                    cancelled
-                    published
-                    isParticipant
-                    isOnWaitingList
-                    maxParticipants
-                    participantsCount
-                    firstLecture {
-                        start
-                        duration
-                    }
-                    nextLecture {
-                        start duration
-                    }
-                    lectures {
-                        start duration
-                    }
-                    course {
-                        name
-                        image {
-                            url
-                            default
-                        }
-                        category
-                        tags {
-                            name
-                        }
-                        description
-                        courseState
-                    }
+            }
+        }
+        subcoursesForUser(categories: $categories, subjects: $subjects, grade: $grade, onlyKnown: $onlyKnown) {
+            total
+            subjectCounts {
+                subject
+                count
+            }
+            subcourses(take: 50) {
+                id
+                minGrade
+                maxGrade
+                cancelled
+                published
+                isParticipant
+                isOnWaitingList
+                joinAfterStart
+                maxParticipants
+                participantsCount
+                instructors {
+                    firstname
+                    lastname
                 }
-
-                subcoursesWaitingList(search: $search) {
-                    id
-                    minGrade
-                    maxGrade
-                    isParticipant
-                    cancelled
-                    published
-                    isOnWaitingList
-                    maxParticipants
-                    participantsCount
-                    firstLecture {
-                        start
-                        duration
+                firstLecture {
+                    start
+                    duration
+                }
+                nextLecture {
+                    start
+                    duration
+                }
+                lectures {
+                    start
+                    duration
+                }
+                course {
+                    name
+                    image {
+                        url
                     }
-                    nextLecture {
-                        start duration
-                    }
-                    lectures {
-                        start duration
-                    }
-                    course {
+                    category
+                    subject
+                    tags {
                         name
-                        image {
-                            url
-                            default
-                        }
-                        category
-                        tags {
-                            name
-                        }
-                        description
-                        courseState
                     }
+                    courseState
                 }
             }
         }
     }
 `);
 
-const queryPast = gql(`
-    query PupilPastSubcoursesOverview($search: String) {
-        me {
-            pupil {
-                canJoinSubcourses {
-                    allowed
-                    reason
-                    limit
-                }
-                subcoursesJoined(onlyPast: true, search: $search) {
-                    cancelled
-                    published
-                    isOnWaitingList
-                    id
-                    isParticipant
-                    maxParticipants
-                    participantsCount
-                    minGrade
-                    maxGrade
-                    firstLecture {
-                        start duration
-                    }
-                    nextLecture {
-                        start duration
-                    }
-                    lectures {
-                        start duration
-                    }
-                    course {
-                        name
-                        image {
-                            url
-                            default
-                        }
-                        category
-                        tags {
-                            name
-                        }
-                        description
-                        courseState
-                    }
-                }
-            }
-        }
+const updateGradeMutation = gql(`
+    mutation PupilGroupUpdateGrade($grade: Int!) {
+        meUpdate(update: { pupil: { gradeAsInt: $grade } })
     }
 `);
 
-const queryPublic = gql(`
-query GetAllSubcourses($search: String) {
-    subcoursesPublic(search: $search, take: 50, excludeKnown: false) {
-        cancelled
-        published
-        isParticipant
-        minGrade
-        maxGrade
-        maxParticipants
-        participantsCount
-        id
-        isOnWaitingList
-        firstLecture {
-            start duration
-        }
-        nextLecture {
-            start duration
-        }
-        lectures {
-            start
-            duration
-        }
-        course {
-            name
-            image {
-                url
-                default
-            }
-            category
-            tags {
-                name
-            }
-            category
-            description
-            courseState
-        }
-    }
-}
-`);
+const COURSE_FILTERS = ['all', 'myGrade', 'joined'] as const;
 
-const PupilGroup: React.FC<Props> = () => {
-    const { space, sizes } = useTheme();
+const PupilGroup = () => {
     const { t } = useTranslation();
-
-    const { data, loading, refetch: refetchOverview } = useQuery(query, { variables: { search: '' } });
-    const { data: dataPast, refetch: refetchPast } = useQuery(queryPast, { variables: { search: '' } });
-    const { loading: allSubcoursesSearchLoading, data: dataPublic, refetch: refetchPublic } = useQuery(queryPublic, { variables: { search: '' } });
-
-    const publicSubcourses = useMemo(() => dataPublic?.subcoursesPublic ?? [], [dataPublic]);
-    const subcoursesJoinedOrWaiting = useMemo(() => data?.me?.pupil?.subcoursesJoined.concat(data?.me?.pupil?.subcoursesWaitingList) ?? [], [data]);
-
-    const ContainerWidth = useBreakpointValue({
-        base: '100%',
-        lg: sizes['containerWidth'],
-    });
-
-    const ContentContainerWidth = useBreakpointValue({
-        base: '100%',
-        lg: sizes['contentContainerWidth'],
-    });
-
     usePageTitle('Schüler Gruppe');
 
-    const search = useCallback(
-        async (search: string) => {
-            refetchOverview({ search });
-            refetchPast({ search });
-            refetchPublic({ search });
+    const {
+        tab: courseFilter,
+        setTab: setCourseFilter,
+        category: categoryFilter,
+        setCategory: setCategoryFilter,
+        subjects: subjectFilters,
+        setSubjects: setSubjectFilters,
+    } = useCourseListFilters(COURSE_FILTERS);
+    const [grade, setGrade] = useState<number>();
+    const [isEditGradeOpen, setIsEditGradeOpen] = useState(false);
+    const [updateGrade] = useMutation(updateGradeMutation);
+
+    // Pupils only join a few courses, so filtering them doesn't help
+    const showFilters = courseFilter !== 'joined';
+
+    const { data: currentData, previousData } = useQuery(query, {
+        variables: {
+            categories: showFilters ? COURSE_CATEGORY_FILTERS[categoryFilter] : undefined,
+            subjects: showFilters && subjectFilters.length ? subjectFilters : undefined,
+            grade: courseFilter === 'myGrade' ? grade : undefined,
+            onlyKnown: courseFilter === 'joined' || undefined,
         },
-        [refetchOverview, refetchPast, refetchPublic]
-    );
+        onCompleted: (data) => setGrade(data.me.pupil?.gradeAsInt ?? undefined),
+    });
+    // Keep showing the previous results while the filters are being applied
+    const data = currentData ?? previousData;
 
-    const languageCourses = useMemo(
-        () => sortByDate(publicSubcourses.filter((subcourse) => subcourse.course.category === Course_Category_Enum.Language)),
-        [publicSubcourses]
-    );
-    const focusCourses = useMemo(
-        () => sortByDate(publicSubcourses.filter((subcourse) => subcourse.course.category === Course_Category_Enum.Focus)),
-        [publicSubcourses]
-    );
-    const homeworkHelpCourses = useMemo(
-        () => sortByDate(publicSubcourses?.filter((subcourse) => subcourse.course.category === Course_Category_Enum.HomeworkHelp)),
-        [publicSubcourses]
-    );
+    const enrollmentLimit = data?.me.pupil?.canJoinSubcourses.limit;
+    const onlyDazCourses = !!data?.me.pupil?.learningOfferConstraints.includes(Learning_Offer_Constraints_Enum.OnlyDazCourses);
+    const subcourses = data?.subcoursesForUser.subcourses ?? [];
 
-    const revisionCourses = useMemo(
-        () =>
-            sortByDate(
-                publicSubcourses.filter(
-                    (subcourse) =>
-                        subcourse.course.category !== Course_Category_Enum.Language &&
-                        subcourse.course.category !== Course_Category_Enum.Focus &&
-                        subcourse.course.category !== Course_Category_Enum.HomeworkHelp
-                )
-            ),
-        [publicSubcourses]
-    );
+    const handleOnGradeChange = async (newGrade: number) => {
+        if (newGrade === grade) return;
+        try {
+            await updateGrade({ variables: { grade: newGrade } });
+            // Changing the grade variable refetches the courses for the new grade
+            setGrade(newGrade);
+        } catch (error) {
+            toast.error(t('error'));
+        }
+    };
+
+    const handleOnCourseFilterChange = (value: string) => setCourseFilter(value as typeof courseFilter);
 
     return (
         <AsNavigationItem path="group">
             <WithNavigation
                 headerTitle={t('matching.group.pupil.header')}
                 headerLeft={
-                    <Stack alignItems="center" direction="row">
+                    <div className="flex items-center">
                         <SwitchLanguageButton />
                         <NotificationAlert />
-                    </Stack>
+                    </div>
                 }
             >
-                {loading && <CenterLoadingSpinner />}
-                {!loading && (
-                    <VStack paddingX={space['1']} marginBottom={space['1']} marginX="auto" width="100%" maxWidth={ContainerWidth}>
+                {!data && <CenterLoadingSpinner />}
+                {data && (
+                    <div className="mb-4 flex w-full max-w-[1040px] flex-col">
                         <Breadcrumb />
-                        <VStack space={space['1']}>
-                            <VStack space={space['0.5']} maxWidth={ContentContainerWidth} alignItems={'flex-start'} marginBottom={space['0.5']}>
-                                <Heading>{t('matching.group.pupil.title')}</Heading>
-                                <TruncatedText asChild maxLines={2}>
-                                    <Typography>{t('matching.group.pupil.content')}</Typography>
-                                </TruncatedText>
-                            </VStack>
+                        <div className="flex flex-col gap-4">
+                            <div className="flex flex-col gap-4">
+                                <div className="flex flex-col justify-between gap-2 md:flex-row md:flex-wrap md:items-start">
+                                    <Typography variant="h2" as="h1" className="md:shrink-0">
+                                        {t('matching.group.pupil.header')}
+                                    </Typography>
+                                    {(!!enrollmentLimit || onlyDazCourses) && (
+                                        <div className="flex flex-col gap-1 md:items-end">
+                                            {!!enrollmentLimit && (
+                                                <div className="flex w-fit items-center gap-2 rounded-xl bg-amber-100 p-2 text-primary">
+                                                    <IconInfoCircleFilled aria-hidden size={20} className="shrink-0" />
+                                                    <Typography variant="sm" className="text-subtle">
+                                                        {t('matching.group.pupil.enrollmentLimit', { count: enrollmentLimit })}
+                                                    </Typography>
+                                                </div>
+                                            )}
+                                            {onlyDazCourses && (
+                                                <div className="flex w-fit items-center gap-2 rounded-xl bg-indigo-50 p-2 text-primary">
+                                                    <IconLockFilled aria-hidden size={20} className="shrink-0" />
+                                                    <Typography variant="sm" className="text-subtle">
+                                                        {t('matching.group.pupil.onlyDazCourses')}
+                                                    </Typography>
+                                                </div>
+                                            )}
+                                        </div>
+                                    )}
+                                </div>
+                                <div className="flex flex-col gap-2">
+                                    <div className="flex flex-col gap-2 md:flex-row md:items-center md:gap-4">
+                                        <Tabs value={courseFilter} onValueChange={handleOnCourseFilterChange}>
+                                            <TabsList className="h-10 w-[369px] max-w-full justify-between rounded-md bg-primary-lighter p-1">
+                                                {COURSE_FILTERS.map((filter) => (
+                                                    <TabsTrigger
+                                                        key={filter}
+                                                        value={filter}
+                                                        className="h-8 rounded-[3px] px-3 py-1.5 first:flex-1 data-[state=active]:shadow-none"
+                                                    >
+                                                        {t(`matching.group.pupil.filter.${filter}`)}
+                                                    </TabsTrigger>
+                                                ))}
+                                            </TabsList>
+                                        </Tabs>
+                                        {courseFilter === 'myGrade' && grade && (
+                                            <Typography className="text-subtle leading-6">
+                                                <Trans
+                                                    i18nKey="matching.group.pupil.grade"
+                                                    values={{ grade: formatGradeRange(grade, grade) }}
+                                                    components={[
+                                                        <span className="font-semibold" />,
+                                                        <button type="button" onClick={() => setIsEditGradeOpen(true)} className="underline" />,
+                                                    ]}
+                                                />
+                                            </Typography>
+                                        )}
+                                    </div>
+                                    {showFilters && <CourseCategoryFilter value={categoryFilter} onChange={setCategoryFilter} />}
+                                    {/* German courses all share the same subject, so filtering by it doesn't help */}
+                                    {showFilters && categoryFilter !== 'language' && (
+                                        <CourseSubjectFilter
+                                            subjectCounts={data.subcoursesForUser.subjectCounts}
+                                            value={subjectFilters}
+                                            onChange={setSubjectFilters}
+                                        />
+                                    )}
+                                </div>
+                            </div>
 
-                            <VStack maxWidth={ContentContainerWidth} marginBottom={space['1']}>
-                                <SearchBar autoSubmit onSearch={search} />
-                            </VStack>
-
-                            <NavigationTabs
-                                tabs={[
-                                    {
-                                        title: t('matching.group.pupil.tabs.tab2.title'),
-                                        content: (
-                                            <AllSubcourses
-                                                languageCourses={languageCourses}
-                                                courses={revisionCourses}
-                                                focusCourses={focusCourses}
-                                                homeworkHelpCourses={homeworkHelpCourses}
-                                            />
-                                        ),
-                                    },
-                                    {
-                                        title: t('matching.group.pupil.tabs.tab1.title'),
-                                        content: (
-                                            <MySubcourses
-                                                currentCourses={subcoursesJoinedOrWaiting}
-                                                pastCourses={dataPast?.me?.pupil?.subcoursesJoined ?? []}
-                                                loading={allSubcoursesSearchLoading}
-                                            />
-                                        ),
-                                    },
-                                ]}
-                            />
-                        </VStack>
-                    </VStack>
+                            <div className="flex flex-col gap-2">
+                                <Typography className="text-detail font-medium leading-[18px]">
+                                    {t(`matching.group.pupil.count.${courseFilter}`, { count: data.subcoursesForUser.total })}
+                                </Typography>
+                                {subcourses.length === 0 && <Typography className="text-subtle">{t('courseList.empty')}</Typography>}
+                                <div className="flex flex-wrap justify-center gap-4 md:justify-start">
+                                    {subcourses.map((subcourse) => (
+                                        <SubcourseCard key={subcourse.id} subcourse={subcourse} hideZeroFreeSeats />
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 )}
+                {grade && <EditGradeModal grade={grade} isOpen={isEditGradeOpen} onOpenChange={setIsEditGradeOpen} onSave={handleOnGradeChange} />}
             </WithNavigation>
         </AsNavigationItem>
     );
 };
+
 export default PupilGroup;

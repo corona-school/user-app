@@ -1363,7 +1363,20 @@
                 },
                 "header": "Grup kursları",
                 "title": "Teklifler",
-                "content": "Bu sayfada kurslarınızı, sizin için önerileri ve diğer teklifleri bulacaksınız. Özel bir şey mi arıyorsunuz? O zaman arama fonksiyonumuzu kullanın."
+                "content": "Bu sayfada kurslarınızı, sizin için önerileri ve diğer teklifleri bulacaksınız. Özel bir şey mi arıyorsunuz? O zaman arama fonksiyonumuzu kullanın.",
+                "filter": {
+                    "all": "Tümü",
+                    "myGrade": "Sınıfım",
+                    "joined": "Giriş yapıldı"
+                },
+                "count": {
+                    "all": "Tüm kurslar ({{count}})",
+                    "myGrade": "Sınıf seviyene uygun dersler ({{count}})",
+                    "joined": "Kursların ({{count}})"
+                },
+                "enrollmentLimit": "Aynı anda en fazla {{count}} derse kayıt olabilirsin.",
+                "grade": "Sınıf seviyen: <0>{{grade}}</0> <1>buradan değiştir</1>",
+                "onlyDazCourses": "Sadece Almanca İkinci Dil kurslarına katılabilirsin."
             },
             "helper": {
                 "course": {
@@ -1387,7 +1400,17 @@
                 "header": "Grup kursları",
                 "title": "Grup kursları",
                 "content": "Kurslarımızda aynı anda birden fazla öğrenciye yardımcı olma fırsatına sahipsiniz. Farklı kurs formatları sunuyoruz: Özel dersler, odak kursları ve 'Yeni başlayanlar için Almanca'.",
-                "button": "Kurs oluşturun"
+                "button": "Kurs oluşturun",
+                "filter": {
+                    "all": "Tümü",
+                    "mine": "Kurslarım"
+                },
+                "count": {
+                    "all": "Tüm kurslar ({{count}})",
+                    "mine": "Tüm derslerim ({{count}})"
+                },
+                "notInstructor": "Şu anda kurs eğitmenisi olarak kayıtlı değilsin.",
+                "moreInfo": "Daha fazla bilgi"
             }
         },
         "dissolve": {
@@ -2511,6 +2534,92 @@
         "submitSuccessDescription": "Geri bildirimin gönderildi",
         "skip": "Atla",
         "submit": "Geri bildirim gönderin"
+    },
+    "courseCard": {
+        "status": {
+            "draft": "Taslak",
+            "submitted": "İnceleme altında",
+            "denied": "Reddedildi",
+            "onHold": "Bekleme sırası",
+            "seatsAvailable": "Boş yerler",
+            "fewSeatsLeft": "{{count}} boş yer",
+            "oneSeatLeft": "1 boş yer",
+            "full": "Kontuar doldu (bekleme listesi açık)",
+            "ended": "Tamamlandı",
+            "registrationClosed": "Kayıt süresi sona erdi",
+            "cancelled": "İptal Edildi",
+            "live": "Canlı",
+            "joined": "Giriş yapıldı",
+            "onWaitinglist": "Bekleme listesinde"
+        },
+        "category": {
+            "revision": "Özel ders",
+            "language": "Almanca kursu",
+            "focus": "Odak kursu",
+            "homework_help": "Ev ödevi yardımı",
+            "club": "Kulüp",
+            "coaching": "Koçluk"
+        },
+        "actions": {
+            "duplicate": "Kursu kopyala",
+            "edit": "Kursu düzenle",
+            "delete": "Kursu sil"
+        },
+        "time": "{{start}} saat",
+        "timeRange": "{{start}}'dan {{end}}'e kadar",
+        "lectures_one": "{{count}} Ders",
+        "lectures_other": "{{count}} Ders",
+        "currentLecture": "Ders #{{current}} of {{count}}",
+        "seats_one": "{{count}}. sıra",
+        "seats_other": "{{count}} koltuk",
+        "freeSeats_one": "{{count}} boş yer",
+        "freeSeats_other": "{{count}} boş yer",
+        "grade": "{{grade}}. Sınıf",
+        "gradeRange": "{{min}}. – {{max}}. sınıf",
+        "homeworkHelp": {
+            "subjects": "tüm dersler",
+            "schedule": "Her Pazartesi, Salı, Çarşamba, Perşembe 17:00–18:00",
+            "grades": "tüm sınıflar",
+            "instructors": "değişen öğrenme ortakları"
+        },
+        "currentLectureShort": "Ders #{{current}} / {{count}}"
+    },
+    "courseList": {
+        "category": {
+            "all": "Tümü",
+            "focus": "Odak kursları",
+            "language": "Almanca Kursları",
+            "revision": "Özel dersler",
+            "homework_help": "Ev ödevi yardımı"
+        },
+        "create": {
+            "title": "Yeni kurs oluştur",
+            "description": "Bir ders oluştur ve incelemeye sun"
+        },
+        "guide": {
+            "steps": {
+                "draft": {
+                    "title": "Kurs oluşturun",
+                    "description": "Başlığı, açıklamayı, tarihleri ve sınıf seviyelerini belirle. Taslağı istediğin zaman düzenlemeye devam edebilirsin."
+                },
+                "submitted": {
+                    "title": "Denetim: Lern-Fair",
+                    "description": "Kursu gönderdiğin anda, onu inceleyeceğiz – genellikle birkaç gün içinde."
+                },
+                "published": {
+                    "title": "Yayınlandı",
+                    "description": "Öğrenciler artık kayıt yaptırabilirler. Etikette, kaç tane boş yer kaldığı gösterilmektedir."
+                },
+                "live": {
+                    "title": "Kursu düzenlemek",
+                    "description": "Bir ders sırasında kartta “Canlı” yazıyor. Kurs sayfasından toplantıyı başlatabilirsin."
+                }
+            },
+            "title": "Kursların şu şekilde işliyor",
+            "description": "Her kursa bir kart verilir. Sol üst köşedeki etiket, kursunun şu anda hangi aşamada olduğunu gösterir:",
+            "actions": "Kartlarının sağ üst köşesindeki menüden kursları kopyalayabilir, düzenleyebilir veya silebilirsin."
+        },
+        "empty": "Şu anda bu konuda uygun kurs bulunmamaktadır."
     },
     "calendarPreferences": {
         "hint": "Bilinmesi gereken bir şey: Daha fazla zaman aralığı belirtirsen, ortak randevu bulmak daha kolay olur."
