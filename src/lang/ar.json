@@ -1371,7 +1371,8 @@
                     "joined": "دوراتك ({{count}})"
                 },
                 "enrollmentLimit": "يمكنك التسجيل في {{count}} مقرر دراسي كحد أقصى في آن واحد.",
-                "grade": "Deine Jahrgangsstufe: <0>{{grade}}</0> <1>hier ändern</1>"
+                "grade": "صفك الدراسي: <0>{{grade}}</0> <1>غيّره هنا</1>",
+                "onlyDazCourses": "يمكنك المشاركة فقط في دورات «الألمانية كلغة ثانية»."
             },
             "helper": {
                 "course": {
@@ -2570,7 +2571,14 @@
         "freeSeats_one": "{{count}} مكان شاغر",
         "freeSeats_other": "{{count}} مقاعد شاغرة",
         "grade": "{{grade}}. الفصل",
-        "gradeRange": "من الصف {{min}} إلى {{max}}"
+        "gradeRange": "من الصف {{min}} إلى {{max}}",
+        "homeworkHelp": {
+            "subjects": "جميع المواد الدراسية",
+            "schedule": "دائمًا الاثنين، الثلاثاء، الأربعاء، الخميس من الساعة 5 مساءً إلى 6 مساءً",
+            "grades": "الجميع الصفوف الدراسية",
+            "instructors": "شركاء التعلم المتغيرون"
+        },
+        "currentLectureShort": "الدرس رقم #{{current}} / {{count}}"
     },
     "courseList": {
         "category": {

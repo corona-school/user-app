@@ -1375,7 +1375,8 @@
                     "joined": "Твои курсы ({{count}})"
                 },
                 "enrollmentLimit": "Ты можешь записаться максимум на {{count}} курсов одновременно.",
-                "grade": "Deine Jahrgangsstufe: <0>{{grade}}</0> <1>hier ändern</1>"
+                "grade": "Твой класс: <0>{{grade}}</0> <1>изменить здесь</1>",
+                "onlyDazCourses": "Ты можешь посещать только курсы немецкого языка как второго."
             },
             "helper": {
                 "course": {
@@ -2578,7 +2579,14 @@
         "freeSeats_one": "{{count}} Свободное место",
         "freeSeats_other": "{{count}} Свободных мест",
         "grade": "{{grade}}. Класс",
-        "gradeRange": "{{min}}. — {{max}}. класс"
+        "gradeRange": "{{min}}. — {{max}}. класс",
+        "homeworkHelp": {
+            "subjects": "все предметы",
+            "schedule": "Каждый понедельник, вторник, среду и четверг с 17:00 до 18:00",
+            "grades": "все классы",
+            "instructors": "сменяющиеся партнеры по обучению"
+        },
+        "currentLectureShort": "Урок № {{current}} / {{count}}"
     },
     "courseList": {
         "category": {

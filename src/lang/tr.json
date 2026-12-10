@@ -1375,7 +1375,8 @@
                     "joined": "Kursların ({{count}})"
                 },
                 "enrollmentLimit": "Aynı anda en fazla {{count}} derse kayıt olabilirsin.",
-                "grade": "Deine Jahrgangsstufe: <0>{{grade}}</0> <1>hier ändern</1>"
+                "grade": "Sınıf seviyen: <0>{{grade}}</0> <1>buradan değiştir</1>",
+                "onlyDazCourses": "Sadece Almanca İkinci Dil kurslarına katılabilirsin."
             },
             "helper": {
                 "course": {
@@ -2574,7 +2575,14 @@
         "freeSeats_one": "{{count}} boş yer",
         "freeSeats_other": "{{count}} boş yer",
         "grade": "{{grade}}. Sınıf",
-        "gradeRange": "{{min}}. – {{max}}. sınıf"
+        "gradeRange": "{{min}}. – {{max}}. sınıf",
+        "homeworkHelp": {
+            "subjects": "tüm dersler",
+            "schedule": "Her Pazartesi, Salı, Çarşamba, Perşembe 17:00–18:00",
+            "grades": "tüm sınıflar",
+            "instructors": "değişen öğrenme ortakları"
+        },
+        "currentLectureShort": "Ders #{{current}} / {{count}}"
     },
     "courseList": {
         "category": {

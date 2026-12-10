@@ -1375,7 +1375,8 @@
                     "joined": "Твої курси ({{count}})"
                 },
                 "enrollmentLimit": "Ти можеш одночасно зареєструватися максимум на {{count}} курсів.",
-                "grade": "Deine Jahrgangsstufe: <0>{{grade}}</0> <1>hier ändern</1>"
+                "grade": "Твій клас: <0>{{grade}}</0> <1>змінити тут</1>",
+                "onlyDazCourses": "Ти можеш брати участь лише в курсах німецької мови як другої мови."
             },
             "helper": {
                 "course": {
@@ -2578,7 +2579,14 @@
         "freeSeats_one": "{{count}} вільне місце",
         "freeSeats_other": "{{count}} вільних місць",
         "grade": "{{grade}}. Клас",
-        "gradeRange": "{{min}}. — {{max}}. клас"
+        "gradeRange": "{{min}}. — {{max}}. клас",
+        "homeworkHelp": {
+            "subjects": "усі предмети",
+            "schedule": "Завжди пн., вт., ср., чт. 17:00–18:00",
+            "grades": "усі класи",
+            "instructors": "змінні партнери по навчанню"
+        },
+        "currentLectureShort": "Урок № {{current}} / {{count}}"
     },
     "courseList": {
         "category": {
