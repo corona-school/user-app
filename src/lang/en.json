@@ -2578,6 +2578,7 @@
         "lectures_one": "{{count}} lesson",
         "lectures_other": "{{count}} lessons",
         "currentLecture": "Lesson #{{current}} of {{count}}",
+        "currentLectureShort": "Lesson #{{current}} / {{count}}",
         "seats_one": "{{count}} seat",
         "seats_other": "{{count}} seats",
         "freeSeats_one": "{{count}} seat free",

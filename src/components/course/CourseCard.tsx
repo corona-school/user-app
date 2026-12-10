@@ -115,7 +115,7 @@ export const CourseCard = ({
                 </div>
             </div>
 
-            <div className="flex w-full flex-col gap-4 px-4">
+            <div className="flex w-full flex-col gap-3 px-4 md:gap-4">
                 {startDate && (
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                         <CourseCardDetail icon={IconCalendarEvent} emphasized>
@@ -143,21 +143,31 @@ export const CourseCard = ({
                 <h3 className="line-clamp-3 min-h-[66px] text-base font-semibold leading-[21.6px] tracking-[-0.08px] [overflow-wrap:anywhere]">{title}</h3>
 
                 {isHomeworkHelp && (
-                    <div className="flex flex-col gap-2">
+                    <div className="flex flex-col gap-1 md:gap-2">
                         <CourseCardDetail icon={IconRefreshDot}>{t('courseCard.homeworkHelp.schedule')}</CourseCardDetail>
                         <CourseCardDetail icon={IconTargetArrow}>{t('courseCard.homeworkHelp.grades')}</CourseCardDetail>
                         <CourseCardDetail icon={IconSchool}>{t('courseCard.homeworkHelp.instructors')}</CourseCardDetail>
                     </div>
                 )}
                 {!isHomeworkHelp && (
-                    <div className="flex flex-col gap-2">
+                    <div className="flex flex-col gap-1 md:gap-2">
                         {(lectureCount !== undefined || showSeats) && (
-                            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 md:gap-y-2">
                                 {lectureCount !== undefined && (
                                     <CourseCardDetail icon={IconRefreshDot}>
-                                        {hasStarted
-                                            ? t('courseCard.currentLecture', { current: currentLecture, count: lectureCount })
-                                            : t('courseCard.lectures', { count: lectureCount })}
+                                        {hasStarted ? (
+                                            <>
+                                                {/* Shorter on mobile so it fits next to the seats */}
+                                                <span className="md:hidden">
+                                                    {t('courseCard.currentLectureShort', { current: currentLecture, count: lectureCount })}
+                                                </span>
+                                                <span className="hidden md:inline">
+                                                    {t('courseCard.currentLecture', { current: currentLecture, count: lectureCount })}
+                                                </span>
+                                            </>
+                                        ) : (
+                                            t('courseCard.lectures', { count: lectureCount })
+                                        )}
                                     </CourseCardDetail>
                                 )}
                                 {showSeats && (

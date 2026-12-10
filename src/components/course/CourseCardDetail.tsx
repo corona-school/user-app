@@ -15,7 +15,16 @@ export const CourseCardDetail = ({ icon: Icon, children, emphasized, truncate, c
     return (
         <div className={cn('flex min-w-0 items-center gap-1 text-primary', className)}>
             <Icon aria-hidden className="shrink-0" size={20} />
-            <span className={cn('text-subtle', emphasized ? 'font-medium leading-2' : 'font-normal leading-[18px]', truncate && 'truncate')}>{children}</span>
+            {/* Bigger on mobile, where the card is read on its own */}
+            <span
+                className={cn(
+                    'text-base leading-6 md:text-subtle',
+                    emphasized ? 'font-medium md:leading-5' : 'font-normal md:leading-[18px]',
+                    truncate && 'truncate'
+                )}
+            >
+                {children}
+            </span>
         </div>
     );
 };
