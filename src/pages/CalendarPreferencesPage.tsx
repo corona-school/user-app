@@ -1,4 +1,5 @@
 import { Breadcrumb } from '@/components/Breadcrumb';
+import { Alert } from '@/components/Alert';
 import { Button } from '@/components/Button';
 import NotificationAlert from '@/components/notifications/NotificationAlert';
 import SwitchLanguageButton from '@/components/SwitchLanguageButton';
@@ -9,6 +10,7 @@ import { gql } from '@/gql';
 import { CalendarPreferences } from '@/gql/graphql';
 import { logError } from '@/log';
 import { useMutation, useQuery } from '@apollo/client';
+import { IconBulbFilled } from '@tabler/icons-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
@@ -93,6 +95,9 @@ const CalendarPreferencesPage = () => {
                     availability={calendarPreferences?.weeklyAvailability}
                     isLoading={loading}
                 />
+                <Alert variant="indigo" className="mt-4 w-full" icon={<IconBulbFilled size={24} />}>
+                    <span className="leading-[18px]">{t('calendarPreferences.hint')}</span>
+                </Alert>
                 <div className="mt-4">
                     <Button
                         onClick={handleOnSave}
@@ -103,21 +108,6 @@ const CalendarPreferencesPage = () => {
                     >
                         {t('done')}!
                     </Button>
-                    <div className="flex flex-col gap-y-2 self-center mt-2 md:mt-0">
-                        <Typography className="text-subtle">
-                            {selectedAvailabilityCount >= 3 ? (
-                                <span>
-                                    <span className="mr-1">✅</span>{' '}
-                                    {t('matching.wizard.profile.availabilitySelected', { selected: selectedAvailabilityCount })}
-                                </span>
-                            ) : (
-                                <span>
-                                    <span className="mr-1">⚠️</span>{' '}
-                                    {t('matching.wizard.profile.availabilityMissing', { missing: Math.max(3 - selectedAvailabilityCount, 0) })}
-                                </span>
-                            )}
-                        </Typography>
-                    </div>
                 </div>
             </div>
         </WithNavigation>

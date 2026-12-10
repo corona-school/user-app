@@ -20,7 +20,10 @@ import { Toggle } from '@/components/Toggle';
 import { cn } from '@/lib/Tailwind';
 import { useUserType } from '@/hooks/useApollo';
 import { Alert } from '@/components/Alert';
-import { IconLockFilled } from '@tabler/icons-react';
+import { IconInfoCircleFilled, IconLockFilled } from '@tabler/icons-react';
+
+// Above this many grades the course creator is told that a narrower range works better
+const MAX_RECOMMENDED_GRADES = 3;
 
 const TAGS_QUERY = gql(`
     query GetCourseTags($category: String!) {
@@ -68,6 +71,8 @@ const CourseDetails: React.FC<Props> = ({ subcourse, setSubcourse, pickedPhoto, 
             setSubcourse((s) => ({ ...s, maxParticipants: parseInt(draftMaxParticipantCount, 10) }));
         }
     }, [draftMaxParticipantCount, customMaxAttendees, setSubcourse]);
+
+    const gradeCount = subcourse.maxGrade! - subcourse.minGrade! + 1;
 
     return (
         <>
@@ -273,6 +278,16 @@ const CourseDetails: React.FC<Props> = ({ subcourse, setSubcourse, pickedPhoto, 
                             value={[subcourse.minGrade!, subcourse.maxGrade!]}
                             onValueChange={(range) => setSubcourse((s) => ({ ...s, minGrade: range[0], maxGrade: range[1] }))}
                         />
+                        {gradeCount > MAX_RECOMMENDED_GRADES && (
+                            <Alert
+                                variant="amber"
+                                icon={<IconInfoCircleFilled size={20} />}
+                                title={t('course.CourseDate.form.wideGradeRange.title')}
+                                className="mt-2 w-full text-amber-800"
+                            >
+                                {t('course.CourseDate.form.wideGradeRange.description', { grades: gradeCount })}
+                            </Alert>
+                        )}
                         {errors.includes('grade-range') && (
                             <Typography variant="sm" className="text-red-500 error">
                                 {t('course.error.grade-range')}

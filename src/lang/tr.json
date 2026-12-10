@@ -1600,7 +1600,11 @@
                 "coursePhotoTooltip": "Yalnızca gerekli haklara sahip olduğunuz veya serbestçe kullanılabilen resimleri yükleyin. Açık izin olmadan yabancı kişiler, markalar veya korunan içerikler kullanmayın.",
                 "allowChatContactTooltip": "Bu işlevi etkinleştirirsen, öğrenciler de kurs sohbetinde yazabilirler. Bu işlev devre dışı bırakılırsa, kurs yöneticisi olarak yalnızca sen duyuru sohbetinde mesaj gönderebilirsin.",
                 "descriptionPlaceholder": "Kursun konusunu, birlikte hangi konuları ele alacağınızı, katılımcıların nasıl katkıda bulunmalarının beklendiğini ve kursun sonunda hangi becerilerini geliştirmiş olacaklarını kısaca açıklayın.",
-                "contentLockedAfterApproval": "Onaylandıktan sonra bazı bilgiler artık değiştirilemez. Ancak <mail>Destek Ekibi</mail> gerekli değişiklikleri yapabilir."
+                "contentLockedAfterApproval": "Onaylandıktan sonra bazı bilgiler artık değiştirilemez. Ancak <mail>Destek Ekibi</mail> gerekli değişiklikleri yapabilir.",
+                "wideGradeRange": {
+                    "title": "Geniş aralık seçildi",
+                    "description": "Kursun {{grades}} sınıf seviyesine açıktır. Seçim yelpazesi daraltıldığında, kurs katılımcıların öğrenme düzeyine daha uygun hale gelir ve daha sık rezerve edilir."
+                }
             },
             "tags": {
                 "header": "Etiketleri seçin",
@@ -2608,5 +2612,8 @@
             "actions": "Kartlarının sağ üst köşesindeki menüden kursları kopyalayabilir, düzenleyebilir veya silebilirsin."
         },
         "empty": "Şu anda bu konuda uygun kurs bulunmamaktadır."
+    },
+    "calendarPreferences": {
+        "hint": "Bilinmesi gereken bir şey: Daha fazla zaman aralığı belirtirsen, ortak randevu bulmak daha kolay olur."
     }
 }
