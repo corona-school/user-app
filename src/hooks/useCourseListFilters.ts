@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Course_Subject_Enum } from '@/gql/graphql';
 import { COURSE_CATEGORY_FILTERS, CourseCategoryFilterValue } from '@/components/course/CourseCategoryFilter';
@@ -46,4 +47,18 @@ export const useCourseListFilters = <Tab extends string>(tabs: readonly Tab[]) =
         setCategory: (value: CourseCategoryFilterValue) => update({ tab, category: value, subjects: [] }),
         setSubjects: (value: Course_Subject_Enum[]) => update({ tab, category, subjects: value }),
     };
+};
+
+type SubjectCounts = { subject: Course_Subject_Enum; count: number }[];
+
+/**
+ * The subject counts for the subject filter. While new results load, the list keeps showing the previous ones,
+ * but their subjects belong to the previous tab or category, so those are only reused when just the selected subjects changed.
+ * @param filtersKey The filters the subjects depend on, e.g. the tab and category
+ * @param current The subject counts of the current query, undefined while it loads
+ */
+export const useSubjectCounts = (filtersKey: string, current: SubjectCounts | undefined) => {
+    const loaded = useRef<{ filtersKey: string; subjectCounts: SubjectCounts }>();
+    if (current) loaded.current = { filtersKey, subjectCounts: current };
+    return loaded.current?.filtersKey === filtersKey ? loaded.current.subjectCounts : [];
 };

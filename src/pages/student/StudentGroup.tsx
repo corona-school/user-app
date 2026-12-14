@@ -24,7 +24,7 @@ import { getCourseStatuses } from '@/components/course/courseCardHelpers';
 import { DuplicateCourseModal } from '@/modals/DuplicateCourseModal';
 import { DeleteCourseModal } from '@/modals/DeleteCourseModal';
 import { usePageTitle } from '@/hooks/usePageTitle';
-import { hasSubjectFilter, useCourseListFilters } from '@/hooks/useCourseListFilters';
+import { hasSubjectFilter, useCourseListFilters, useSubjectCounts } from '@/hooks/useCourseListFilters';
 import { CreateCourseError } from '../CreateCourse';
 
 const COURSE_INFO_URL = 'https://www.lern-fair.de/helfer/gruppen-kurse';
@@ -222,6 +222,7 @@ const StudentGroup = () => {
     });
     // Keep showing the previous results while the filters are being applied
     const allData = currentAllData ?? previousAllData;
+    const subjectCounts = useSubjectCounts(categoryFilter, currentAllData?.subcoursesForUser.subjectCounts);
 
     const student = myData?.me.student;
     const myCourses = useMemo(() => {
@@ -333,11 +334,7 @@ const StudentGroup = () => {
                                     <>
                                         <CourseCategoryFilter value={categoryFilter} onChange={setCategoryFilter} />
                                         {hasSubjectFilter(categoryFilter) && (
-                                            <CourseSubjectFilter
-                                                subjectCounts={allData.subcoursesForUser.subjectCounts}
-                                                value={subjectFilters}
-                                                onChange={setSubjectFilters}
-                                            />
+                                            <CourseSubjectFilter subjectCounts={subjectCounts} value={subjectFilters} onChange={setSubjectFilters} />
                                         )}
                                     </>
                                 )}

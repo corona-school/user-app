@@ -18,7 +18,7 @@ import { COURSE_CATEGORY_FILTERS, CourseCategoryFilter } from '@/components/cour
 import { CourseSubjectFilter } from '@/components/course/CourseSubjectFilter';
 import { formatGradeRange } from '@/components/course/courseCardHelpers';
 import { usePageTitle } from '@/hooks/usePageTitle';
-import { hasSubjectFilter, useCourseListFilters } from '@/hooks/useCourseListFilters';
+import { hasSubjectFilter, useCourseListFilters, useSubjectCounts } from '@/hooks/useCourseListFilters';
 import { EditGradeModal } from '@/modals/EditGradeModal';
 
 const query = gql(`
@@ -126,6 +126,7 @@ const PupilGroup = () => {
     const enrollmentLimit = data?.me.pupil?.canJoinSubcourses.limit;
     const onlyDazCourses = !!data?.me.pupil?.learningOfferConstraints.includes(Learning_Offer_Constraints_Enum.OnlyDazCourses);
     const subcourses = data?.subcoursesForUser.subcourses ?? [];
+    const subjectCounts = useSubjectCounts(`${courseFilter}:${categoryFilter}:${grade}`, currentData?.subcoursesForUser.subjectCounts);
 
     const handleOnGradeChange = async (newGrade: number) => {
         if (newGrade === grade) return;
@@ -212,11 +213,7 @@ const PupilGroup = () => {
                                     </div>
                                     {showFilters && <CourseCategoryFilter value={categoryFilter} onChange={setCategoryFilter} />}
                                     {showFilters && hasSubjectFilter(categoryFilter) && (
-                                        <CourseSubjectFilter
-                                            subjectCounts={data.subcoursesForUser.subjectCounts}
-                                            value={subjectFilters}
-                                            onChange={setSubjectFilters}
-                                        />
+                                        <CourseSubjectFilter subjectCounts={subjectCounts} value={subjectFilters} onChange={setSubjectFilters} />
                                     )}
                                 </div>
                             </div>
