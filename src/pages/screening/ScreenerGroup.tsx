@@ -7,7 +7,7 @@ import { useQuery } from '@apollo/client';
 import { gql } from '../../gql';
 import Subcourses from './Subcourses';
 import { useCallback, useState } from 'react';
-import { Course_Coursestate_Enum, Subcourse } from '../../gql/graphql';
+import { Course_Coursestate_Enum } from '../../gql/graphql';
 import CenterLoadingSpinner from '../../components/CenterLoadingSpinner';
 import { Tabs, TabsList, TabsTrigger } from '@/components/Panels';
 
@@ -36,6 +36,8 @@ const ScreenerGroup: React.FC = () => {
             ) {
             id
             published
+            cancelled
+            joinAfterStart
             course {
                 name
                 courseState
@@ -47,6 +49,7 @@ const ScreenerGroup: React.FC = () => {
                     default
                 }
                 category
+                subject
             }
             minGrade
             maxGrade
@@ -54,6 +57,15 @@ const ScreenerGroup: React.FC = () => {
             participantsCount
             firstLecture {
                 start
+                duration
+            }
+            nextLecture {
+                start
+                duration
+            }
+            lectures {
+                start
+                duration
             }
             instructors {
                 firstname
@@ -105,7 +117,7 @@ const ScreenerGroup: React.FC = () => {
                             <CenterLoadingSpinner />
                         ) : (
                             <div className="mt-8 max-h-full overflow-y-scroll">
-                                <Subcourses courseGroups={[subcourses?.subcourseSearch as Subcourse[]]} titles={[]} />
+                                <Subcourses courseGroups={[subcourses?.subcourseSearch ?? []]} titles={[]} />
                             </div>
                         )}
                     </Tabs>
