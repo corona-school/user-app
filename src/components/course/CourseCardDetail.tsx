@@ -18,8 +18,8 @@ export const CourseCardDetail = ({ icon: Icon, children, emphasized, truncate, c
             {/* Bigger on mobile, where the card is read on its own */}
             <span
                 className={cn(
-                    'text-base leading-6 md:text-subtle',
-                    emphasized ? 'font-medium md:leading-5' : 'font-normal md:leading-[18px]',
+                    'text-base leading-[24px] md:text-subtle',
+                    emphasized ? 'font-medium md:leading-[20px]' : 'font-normal md:leading-[18px]',
                     truncate && 'truncate'
                 )}
             >
