@@ -1372,7 +1372,7 @@
                 "grade": "Your grade: <0>{{grade}}</0> <1>change here</1>",
                 "filter": {
                     "all": "All",
-                    "myGrade": "My grade",
+                    "myGrade": "For my grade",
                     "joined": "Joined"
                 },
                 "count": {
@@ -1407,7 +1407,7 @@
                 "notInstructor": "You are currently not registered as a course instructor.",
                 "moreInfo": "More information",
                 "filter": {
-                    "all": "All",
+                    "all": "All courses",
                     "mine": "My courses"
                 },
                 "count": {
@@ -2571,7 +2571,7 @@
         "timeRange": "{{start}}-{{end}}",
         "homeworkHelp": {
             "subjects": "all subjects",
-            "schedule": "Every Mon, Tue, Wed, Thu 5pm–6pm",
+            "schedule": "Every Mon, Tue, Wed, Thu from 5:00 pm to 6:00 pm",
             "grades": "all grades",
             "instructors": "changing study partners"
         },
@@ -2593,10 +2593,10 @@
     },
     "courseList": {
         "category": {
-            "all": "All",
-            "focus": "Focus courses",
-            "language": "German courses",
-            "revision": "Tutoring courses",
+            "all": "All topics",
+            "focus": "Focus",
+            "language": "German as a second language",
+            "revision": "Tutoring",
             "homework_help": "Homework help"
         },
         "empty": "There are no courses here right now. Check back later.",

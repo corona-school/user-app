@@ -18,7 +18,7 @@ import { COURSE_CATEGORY_FILTERS, CourseCategoryFilter } from '@/components/cour
 import { CourseSubjectFilter } from '@/components/course/CourseSubjectFilter';
 import { formatGradeRange } from '@/components/course/courseCardHelpers';
 import { usePageTitle } from '@/hooks/usePageTitle';
-import { useCourseListFilters } from '@/hooks/useCourseListFilters';
+import { hasSubjectFilter, useCourseListFilters } from '@/hooks/useCourseListFilters';
 import { EditGradeModal } from '@/modals/EditGradeModal';
 
 const query = gql(`
@@ -211,8 +211,7 @@ const PupilGroup = () => {
                                         )}
                                     </div>
                                     {showFilters && <CourseCategoryFilter value={categoryFilter} onChange={setCategoryFilter} />}
-                                    {/* German courses all share the same subject, so filtering by it doesn't help */}
-                                    {showFilters && categoryFilter !== 'language' && (
+                                    {showFilters && hasSubjectFilter(categoryFilter) && (
                                         <CourseSubjectFilter
                                             subjectCounts={data.subcoursesForUser.subjectCounts}
                                             value={subjectFilters}

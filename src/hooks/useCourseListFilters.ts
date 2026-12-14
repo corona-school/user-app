@@ -5,6 +5,12 @@ import { COURSE_CATEGORY_FILTERS, CourseCategoryFilterValue } from '@/components
 const SUBJECTS = Object.values(Course_Subject_Enum) as string[];
 
 /**
+ * Whether the subject filter is shown for a category. Not for all topics, where the list would be too long to be useful,
+ * and not for German courses, as they all share the same subject.
+ */
+export const hasSubjectFilter = (category: CourseCategoryFilterValue) => category !== 'all' && category !== 'language';
+
+/**
  * The tab, category and subjects of a course list, kept in the URL (e.g. `?tab=mine&category=revision&subjects=Mathematik`)
  * so they are restored when the user comes back from a course page, reloads or opens a shared link.
  * Default values are left out of the URL. Changing a filter replaces the history entry, so going back skips the filter changes.
@@ -17,7 +23,10 @@ export const useCourseListFilters = <Tab extends string>(tabs: readonly Tab[]) =
     const categoryParam = searchParams.get('category');
     const category: CourseCategoryFilterValue =
         categoryParam && categoryParam in COURSE_CATEGORY_FILTERS ? (categoryParam as CourseCategoryFilterValue) : 'all';
-    const subjects = (searchParams.get('subjects')?.split(',') ?? []).filter((it) => SUBJECTS.includes(it)) as Course_Subject_Enum[];
+    // Ignored without a subject filter, e.g. when it's left over in a shared link
+    const subjects = !hasSubjectFilter(category)
+        ? []
+        : ((searchParams.get('subjects')?.split(',') ?? []).filter((it) => SUBJECTS.includes(it)) as Course_Subject_Enum[]);
 
     const update = (next: { tab: Tab; category: CourseCategoryFilterValue; subjects: Course_Subject_Enum[] }) => {
         const params = new URLSearchParams(searchParams);

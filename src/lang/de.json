@@ -1461,7 +1461,7 @@
                 "grade": "Deine Jahrgangsstufe: <0>{{grade}}</0> <1>hier ändern</1>",
                 "filter": {
                     "all": "Alle",
-                    "myGrade": "Meine Klassenstufe",
+                    "myGrade": "Für meine Klasse",
                     "joined": "Angemeldet"
                 },
                 "count": {
@@ -1492,7 +1492,7 @@
                 "notInstructor": "Du bist derzeit nicht als Kursleiter angemeldet.",
                 "moreInfo": "Mehr Informationen",
                 "filter": {
-                    "all": "Alle",
+                    "all": "Alle Kurse",
                     "mine": "Meine Kurse"
                 },
                 "count": {
@@ -2571,9 +2571,9 @@
         "timeRange": "{{start}}-{{end}}",
         "homeworkHelp": {
             "subjects": "alle Fächer",
-            "schedule": "Immer Mo, Di, Mi, Do 17h–18h",
+            "schedule": "Immer Mo, Di, Mi, Do um 17:00 bis 18:00",
             "grades": "alle Klassen",
-            "instructors": "wechselnde Lernpartner"
+            "instructors": "wechselnde Lernpartner*innen"
         },
         "lectures_one": "{{count}} Lektion",
         "lectures_other": "{{count}} Lektionen",
@@ -2593,10 +2593,10 @@
     },
     "courseList": {
         "category": {
-            "all": "Alle",
-            "focus": "Fokus-Kurse",
-            "language": "Deutsch-Kurse",
-            "revision": "Nachhilfe-Kurse",
+            "all": "Alle Themen",
+            "focus": "Fokus",
+            "language": "Deutsch als Zweitsprache",
+            "revision": "Nachhilfe",
             "homework_help": "Hausaufgabenhilfe"
         },
         "empty": "Hier gibt es gerade keinen Kurs. Schau später nochmal vorbei.",

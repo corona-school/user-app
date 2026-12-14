@@ -24,7 +24,7 @@ import { getCourseStatuses } from '@/components/course/courseCardHelpers';
 import { DuplicateCourseModal } from '@/modals/DuplicateCourseModal';
 import { DeleteCourseModal } from '@/modals/DeleteCourseModal';
 import { usePageTitle } from '@/hooks/usePageTitle';
-import { useCourseListFilters } from '@/hooks/useCourseListFilters';
+import { hasSubjectFilter, useCourseListFilters } from '@/hooks/useCourseListFilters';
 import { CreateCourseError } from '../CreateCourse';
 
 const COURSE_INFO_URL = 'https://www.lern-fair.de/helfer/gruppen-kurse';
@@ -332,8 +332,7 @@ const StudentGroup = () => {
                                 {courseFilter === 'all' && allData && (
                                     <>
                                         <CourseCategoryFilter value={categoryFilter} onChange={setCategoryFilter} />
-                                        {/* German courses all share the same subject, so filtering by it doesn't help */}
-                                        {categoryFilter !== 'language' && (
+                                        {hasSubjectFilter(categoryFilter) && (
                                             <CourseSubjectFilter
                                                 subjectCounts={allData.subcoursesForUser.subjectCounts}
                                                 value={subjectFilters}
