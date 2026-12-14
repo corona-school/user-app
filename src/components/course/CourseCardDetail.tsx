@@ -4,7 +4,7 @@ import { cn } from '@/lib/Tailwind';
 interface CourseCardDetailProps {
     icon: TablerIcon;
     children: React.ReactNode;
-    /// Medium weight text, used for the schedule row
+    // Medium weight text, used for the schedule row
     emphasized?: boolean;
     // Truncate the text with an ellipsis instead of wrapping
     truncate?: boolean;
@@ -19,7 +19,7 @@ export const CourseCardDetail = ({ icon: Icon, children, emphasized, truncate, c
             <span
                 className={cn(
                     'text-base leading-[24px] md:text-subtle',
-                    emphasized ? 'font-medium md:leading-[20px]' : 'font-normal md:leading-[18px]',
+                    emphasized ? 'font-medium md:font-medium md:leading-[20px]' : 'font-normal md:leading-[18px]',
                     truncate && 'truncate'
                 )}
             >
