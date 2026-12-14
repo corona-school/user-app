@@ -56,6 +56,15 @@ function lookup(tree, path) {
     return cursor;
 }
 
+function lookupOrNull(tree, path) {
+    let cursor = tree;
+    for (const step of path) {
+        if (typeof cursor !== "object" || cursor === null || !(step in cursor)) return null;
+        cursor = cursor[step];
+    }
+    return cursor;
+}
+
 // Returns a list of paths in sourceTree that are missing in targetTree
 // [{ path: ["a"], type: "object" }, { path: ["a", "b"], "type": "string" }]
 function findMissingPaths(sourceTree, targetTree, path = []) {
@@ -81,6 +90,59 @@ function findChangedPaths(sourceTree, targetTree, path = []) {
             .filter(key => typeof sourceTree[key] === "object" && targetTree[key])
             .flatMap(key => findMissingPaths(sourceTree[key], targetTree[key], path.concat(key)))
     ];
+}
+
+// ----------- Plurals ----------------------
+// i18next picks plural keys by the plural forms of the language (https://www.i18next.com/translation-function/plurals),
+// e.g. "seats_one" and "seats_other" in German, but "seats_one", "seats_few", "seats_many" and "seats_other" in Russian.
+// So a language can need plural keys that dont exist in de. Without them, i18next falls back to the German text.
+
+const PLURAL_SUFFIX = /_(zero|one|two|few|many|other)$/;
+
+function getPluralForms(language) {
+    return new Intl.PluralRules(language).resolvedOptions().pluralCategories;
+}
+
+// Whether the key is a plural form needed by the language, for a key that is pluralized in de.json
+function isPluralFormOf(primaryParent, key, language) {
+    const match = key.match(PLURAL_SUFFIX);
+    if (!match) return false;
+    const base = key.slice(0, -match[0].length);
+    const isPluralized = typeof primaryParent?.[`${base}_one`] === "string" || typeof primaryParent?.[`${base}_other`] === "string";
+    return isPluralized && getPluralForms(language).includes(match[1]);
+}
+
+// Returns the plural keys the language needs, but doesn't have yet, e.g. [["courseCard", "seats_few"]]
+function findMissingPluralForms(primaryTree, tree, language, path = []) {
+    const missing = [];
+    const bases = new Set(Object.keys(primaryTree).filter(key => typeof primaryTree[key] === "string" && PLURAL_SUFFIX.test(key)).map(key => key.replace(PLURAL_SUFFIX, "")));
+    for (const base of bases) {
+        for (const form of getPluralForms(language)) {
+            const key = `${base}_${form}`;
+            if (!(key in primaryTree) && !(key in tree)) missing.push([...path, key]);
+        }
+    }
+    for (const key of Object.keys(primaryTree)) {
+        if (typeof primaryTree[key] === "object" && typeof tree[key] === "object") {
+            missing.push(...findMissingPluralForms(primaryTree[key], tree[key], language, path.concat(key)));
+        }
+    }
+    return missing;
+}
+
+// Fills missing plural forms with the "other" form of the same language. This can't be done by translating the german text,
+// as german has no such form, so the result is only a starting point and has to be corrected by hand
+function addMissingPluralForms(tree, paths) {
+    if (!paths.length) return;
+    console.log(" + add missing plural forms (copied from the _other form, please translate them by hand!)");
+    for (const missingPath of paths) {
+        const key = missingPath[missingPath.length - 1];
+        const root = lookup(tree, missingPath.slice(0, -1));
+        const fallback = root[key.replace(PLURAL_SUFFIX, "_other")] ?? root[key.replace(PLURAL_SUFFIX, "_one")];
+        if (typeof fallback !== "string") continue;
+        root[key] = fallback;
+        console.log(`  + ${missingPath.join(".")} = "${fallback}"  <- TODO translate`);
+    }
 }
 
 // ----------- Translation ------------------
@@ -398,7 +460,10 @@ for (const languageFile of languageFiles) {
     const missingPaths = findMissingPaths(primaryLanguageTree, languageTree);
     const missingObjects = missingPaths.filter(it => it.type === "object").map(it => it.path);
     const missingStrings = missingPaths.filter(it => it.type === "string").map(it => it.path);
-    const obsoletePaths = findMissingPaths(languageTree, primaryLanguageTree).map(it => it.path);
+    // Plural forms the language needs aren't obsolete, even though de.json doesn't have them
+    const obsoletePaths = findMissingPaths(languageTree, primaryLanguageTree)
+        .map(it => it.path)
+        .filter(path => !isPluralFormOf(lookupOrNull(primaryLanguageTree, path.slice(0, -1)), path[path.length - 1], language));
 
     if (command === "translate" || command === "" || command === "diff-translate") {
         let retranslateObjects = [];
@@ -411,6 +476,8 @@ for (const languageFile of languageFiles) {
         }
         addMissingObjects(primaryLanguageTree, languageTree, [...missingObjects, ...retranslateObjects]);
         await addMissingStrings(primaryLanguageTree, languageTree, [...missingStrings, ...retranslateStrings], language);
+        // After the strings were added, so the new plural keys have an _other form to start from
+        addMissingPluralForms(languageTree, findMissingPluralForms(primaryLanguageTree, languageTree, language));
         removeObsoletePaths(languageTree, obsoletePaths);
         writeLanguage(languageFile, languageTree);
     }
@@ -422,8 +489,11 @@ for (const languageFile of languageFiles) {
             console.log(` + ${missingString.join(".")}`);
         for (const obsoletePath of obsoletePaths)
             console.log(` - ${obsoletePath.join(".")}`);
+        const missingPluralForms = findMissingPluralForms(primaryLanguageTree, languageTree, language);
+        for (const missingPluralForm of missingPluralForms)
+            console.log(` + ${missingPluralForm.join(".")} (plural form, translate by hand)`);
 
-        if (missingObjects.length || missingStrings.length || obsoletePaths.length) {
+        if (missingObjects.length || missingStrings.length || obsoletePaths.length || missingPluralForms.length) {
             console.error(`de.json differs from ${languageFile}`);
             missmatches = true;
         } else {
