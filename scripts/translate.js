@@ -18,9 +18,12 @@ function readLanguage(filename) {
     return JSON.parse(readFileSync(path.resolve(__dirname, "../src/lang/", filename), { encoding: "utf-8", }));
 }
 
+// Formatted with the project's prettier config, like the rest of the code. Plain JSON.stringify would e.g. put every array item on its own line
 function writeLanguage(filename, translationTree) {
-    const json = JSON.stringify(translationTree, null, 4);
-    writeFileSync(path.resolve(__dirname, "../src/lang/", filename), json);
+    const prettier = require("prettier");
+    const filepath = path.resolve(__dirname, "../src/lang/", filename);
+    const json = prettier.format(JSON.stringify(translationTree, null, 4), { ...prettier.resolveConfig.sync(filepath), filepath });
+    writeFileSync(filepath, json);
     console.log("Written language", filename);
 }
 
