@@ -832,8 +832,8 @@
         "SchoolClass": {
             "label": "Klasse",
             "single": {
-                "header": "Jahrgangsstufe ändern",
-                "title": "Gewählte Jahrgangsstufe",
+                "header": "Klasse ändern",
+                "title": "Gewählte Klasse",
                 "others": "Weitere Klassen",
                 "optional": {
                     "label": "Andere Klasse",
