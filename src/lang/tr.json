@@ -1375,7 +1375,7 @@
                     "joined": "Kursların ({{count}})"
                 },
                 "enrollmentLimit": "Aynı anda en fazla {{count}} derse kayıt olabilirsin.",
-                "grade": "Sınıf seviyen: <0>{{grade}}</0> <1>buradan değiştir</1>",
+                "grade": "Sınıf seviyen: <0>{{grade}}</0>",
                 "onlyDazCourses": "Sadece Almanca İkinci Dil kurslarına katılabilirsin."
             },
             "helper": {
