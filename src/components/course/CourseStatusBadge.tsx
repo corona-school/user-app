@@ -23,7 +23,8 @@ export type CourseStatus =
     | 'onWaitinglist';
 
 const courseStatusBadgeVariants = cva(
-    'inline-flex h-6 w-fit shrink-0 items-center justify-center gap-1 rounded-md px-2 text-detail font-medium uppercase leading-2 tracking-[0.48px] whitespace-nowrap',
+    // Long labels (e.g. in other languages) wrap instead of overflowing the card
+    'inline-flex min-h-6 w-fit max-w-full shrink-0 items-center gap-1 rounded-md px-2 py-[5px] text-detail font-medium uppercase leading-[14px] tracking-[0.48px]',
     {
         variants: {
             status: {
@@ -55,21 +56,21 @@ const dotColor: Partial<Record<CourseStatus, string>> = {
 
 const StatusIcon = ({ status }: { status: CourseStatus }) => {
     if (dotColor[status]) {
-        return <span aria-hidden className={cn('size-2 rounded-full', dotColor[status])} />;
+        return <span aria-hidden className={cn('size-2 shrink-0 rounded-full', dotColor[status])} />;
     }
     if (status === 'registrationClosed') {
-        return <span aria-hidden className="size-2 rounded-[2px] bg-primary" />;
+        return <span aria-hidden className="size-2 shrink-0 rounded-[2px] bg-primary" />;
     }
     if (status === 'live') {
         return (
-            <span aria-hidden className="relative grid size-[9px] place-items-center">
+            <span aria-hidden className="relative grid size-[9px] shrink-0 place-items-center">
                 <span className="absolute inset-0 rounded-full bg-green-200 mix-blend-overlay" />
                 <span className="relative size-[3px] rounded-full bg-green-500" />
             </span>
         );
     }
     if (status === 'joined' || status === 'onWaitinglist') {
-        return <IconCheck aria-hidden size={10} className="![stroke-width:4.8]" />;
+        return <IconCheck aria-hidden size={10} className="shrink-0 ![stroke-width:4.8]" />;
     }
     return null;
 };
