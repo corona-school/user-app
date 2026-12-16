@@ -1,27 +1,39 @@
 import { RefObject, useCallback, useEffect, useLayoutEffect, useState } from 'react';
 
-export function useRestoration({ restore, scrollGroup }: { restore: (id: string) => void; scrollGroup: string }) {
+const getHashEntriesWithout = (scrollGroup: string) =>
+    window.location.hash
+        .slice(1)
+        .split('/')
+        .filter((it) => it && !it.startsWith(scrollGroup));
+
+const setHashEntries = (entries: string[]) => {
+    window.history.replaceState(window.history.state, '', entries.length ? '#' + entries.join('/') : window.location.pathname + window.location.search);
+};
+
+/**
+ * `restore` is called on mount with the id remembered in the URL hash for the scrollGroup.
+ * If it returns true, the id was consumed and gets removed from the hash, so it is only restored once
+ * (e.g. a list item that is mounted again after filtering doesn't scroll into view again)
+ */
+export function useRestoration({ restore, scrollGroup }: { restore: (id: string) => boolean | void; scrollGroup: string }) {
     useLayoutEffect(() => {
         if (window.location.hash.includes(scrollGroup)) {
             const id = window.location.hash
+                .slice(1)
                 .split('/')
                 .find((it) => it.startsWith(scrollGroup))
                 ?.split('-')
                 .pop();
-            restore(id!);
+            const consumed = restore(id!);
+            if (consumed) setHashEntries(getHashEntriesWithout(scrollGroup));
         }
     }, [scrollGroup, restore]);
 
     const remember = useCallback(
         function (id: string) {
-            const scrollPositions = window.location.hash
-                .slice(1)
-                .split('/')
-                .filter((it) => !it.startsWith(scrollGroup));
-
+            const scrollPositions = getHashEntriesWithout(scrollGroup);
             scrollPositions.push(scrollGroup + '-' + id);
-
-            window.history.replaceState(null, '', '#' + scrollPositions.join('/'));
+            setHashEntries(scrollPositions);
         },
         [scrollGroup]
     );
@@ -34,13 +46,13 @@ export function useScrollRestoration({ ref, scrollGroup, scrollId }: { ref: RefO
         scrollGroup,
         restore: useCallback(
             (id) => {
-                if (id === scrollId) {
-                    ref.current?.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'center',
-                        inline: 'center',
-                    });
-                }
+                if (id !== scrollId) return false;
+                ref.current?.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center',
+                    inline: 'center',
+                });
+                return true;
             },
             [ref, scrollId]
         ),

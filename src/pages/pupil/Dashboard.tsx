@@ -1,7 +1,7 @@
 import { Button, useTheme, VStack, useBreakpointValue, Flex, Box, Stack, Heading } from 'native-base';
 import { Button as NewButton } from '@/components/Button';
 import { useCallback, useMemo, useState } from 'react';
-import AppointmentCard from '../../widgets/AppointmentCard';
+import { SubcourseCard } from '@/components/course/SubcourseCard';
 import HSection from '../../widgets/HSection';
 import WithNavigation from '../../components/WithNavigation';
 import { useNavigate } from 'react-router-dom';
@@ -12,7 +12,6 @@ import { DEACTIVATE_PUPIL_MATCH_REQUESTS } from '../../config';
 import { useMatomo } from '@jonkoops/matomo-tracker-react';
 import CenterLoadingSpinner from '../../components/CenterLoadingSpinner';
 import AsNavigationItem from '../../components/AsNavigationItem';
-import { getTrafficStatus } from '../../Utility';
 import LearningPartner from '../../widgets/LearningPartner';
 import ImportantInformation from '../../widgets/ImportantInformation';
 import { gql } from '../../gql';
@@ -150,6 +149,8 @@ const query = gql(`
 
         subcoursesPublic(take: 10, skip: 0, excludeKnown: true, onlyJoinable: true) {
             id
+            published
+            cancelled
             minGrade
             maxGrade
             joinAfterStart
@@ -158,11 +159,12 @@ const query = gql(`
 
             course {
                 name
-                description
                 image {
                     url
-                    default
                 }
+                category
+                subject
+                courseState
                 tags {
                     name
                 }
@@ -344,36 +346,19 @@ const Dashboard: React.FC<Props> = () => {
                                     showAll={(data?.subcoursesPublic?.length ?? 0) > 4}
                                 >
                                     {data?.subcoursesPublic?.slice(0, 4).map((subcourse) => (
-                                        <div>
-                                            <AppointmentCard
-                                                key={subcourse.id}
-                                                subcourseId={subcourse.id}
-                                                description={subcourse.course.description}
-                                                tags={subcourse.course.tags}
-                                                dateNextLecture={subcourse?.nextLecture?.start ?? undefined}
-                                                image={subcourse.course.image?.url ?? undefined}
-                                                title={subcourse.course.name}
-                                                countCourse={subcourse.lectures.length}
-                                                maxParticipants={subcourse.maxParticipants}
-                                                participantsCount={subcourse.participantsCount}
-                                                minGrade={subcourse.minGrade}
-                                                maxGrade={subcourse.maxGrade}
-                                                isFullHeight
-                                                showCourseTraffic
-                                                showSchoolclass
-                                                trafficLightStatus={getTrafficStatus(subcourse.participantsCount ?? 0, subcourse.maxParticipants ?? 0)}
-                                                onPressToCourse={() => {
-                                                    trackEvent({
-                                                        category: 'dashboard',
-                                                        action: 'click-event',
-                                                        name: 'Schüler Dashboard – Matching Vorschlag',
-                                                        documentTitle: 'Schüler Dashboard',
-                                                    });
-
-                                                    navigate(`/single-course/${subcourse.id}`);
-                                                }}
-                                            />
-                                        </div>
+                                        <SubcourseCard
+                                            key={subcourse.id}
+                                            subcourse={subcourse}
+                                            hideZeroFreeSeats
+                                            onClick={() =>
+                                                trackEvent({
+                                                    category: 'dashboard',
+                                                    action: 'click-event',
+                                                    name: 'Schüler Dashboard – Matching Vorschlag',
+                                                    documentTitle: 'Schüler Dashboard',
+                                                })
+                                            }
+                                        />
                                     ))}
                                 </HSection>
                             )}
