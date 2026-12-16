@@ -100,7 +100,7 @@ export const CourseCard = ({
             className={cn(
                 'relative flex w-full max-w-[342px] shrink-0 flex-col gap-4 overflow-hidden rounded-xl bg-primary-lighter pb-6 text-primary shadow-[0px_3px_4px_0px_rgba(0,0,0,0.1)] md:w-[336px]',
                 onClick &&
-                    'cursor-pointer outline-none transition-[background-color,box-shadow] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [@media(hover:hover)]:hover:bg-accent-medium [@media(hover:hover)]:hover:shadow-none [&:active:not(:has(button:active))]:bg-accent-dark [&:active:not(:has(button:active))]:shadow-none',
+                    'cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [@media(hover:hover)]:hover:bg-accent-dark',
                 className
             )}
         >

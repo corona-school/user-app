@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
-import { useQuery } from '@apollo/client';
+import { useMutation, useQuery } from '@apollo/client';
+import { toast } from 'sonner';
 import { IconInfoCircleFilled, IconLockFilled } from '@tabler/icons-react';
 import { gql } from '@/gql';
 import { Learning_Offer_Constraints_Enum } from '@/gql/graphql';
@@ -18,6 +19,7 @@ import { CourseSubjectFilter } from '@/components/course/CourseSubjectFilter';
 import { formatGradeRange } from '@/components/course/courseCardHelpers';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { hasSubjectFilter, useCourseListFilters, useSubjectCounts } from '@/hooks/useCourseListFilters';
+import { EditGradeModal } from '@/modals/EditGradeModal';
 
 const query = gql(`
     query PupilSubcourseOverview($categories: [course_category_enum!], $subjects: [course_subject_enum!], $grade: Int, $onlyKnown: Boolean) {
@@ -82,6 +84,12 @@ const query = gql(`
     }
 `);
 
+const updateGradeMutation = gql(`
+    mutation PupilGroupUpdateGrade($grade: Int!) {
+        meUpdate(update: { pupil: { gradeAsInt: $grade } })
+    }
+`);
+
 const COURSE_FILTERS = ['all', 'myGrade', 'joined'] as const;
 
 const PupilGroup = () => {
@@ -97,6 +105,8 @@ const PupilGroup = () => {
         setSubjects: setSubjectFilters,
     } = useCourseListFilters(COURSE_FILTERS);
     const [grade, setGrade] = useState<number>();
+    const [isEditGradeOpen, setIsEditGradeOpen] = useState(false);
+    const [updateGrade] = useMutation(updateGradeMutation);
 
     // Pupils only join a few courses, so filtering them doesn't help
     const showFilters = courseFilter !== 'joined';
@@ -117,6 +127,17 @@ const PupilGroup = () => {
     const onlyDazCourses = !!data?.me.pupil?.learningOfferConstraints.includes(Learning_Offer_Constraints_Enum.OnlyDazCourses);
     const subcourses = data?.subcoursesForUser.subcourses ?? [];
     const subjectCounts = useSubjectCounts(`${courseFilter}:${categoryFilter}:${grade}`, currentData?.subcoursesForUser.subjectCounts);
+
+    const handleOnGradeChange = async (newGrade: number) => {
+        if (newGrade === grade) return;
+        try {
+            await updateGrade({ variables: { grade: newGrade } });
+            // Changing the grade variable refetches the courses for the new grade
+            setGrade(newGrade);
+        } catch (error) {
+            toast.error(t('error'));
+        }
+    };
 
     const handleOnCourseFilterChange = (value: string) => setCourseFilter(value as typeof courseFilter);
 
@@ -182,7 +203,10 @@ const PupilGroup = () => {
                                                 <Trans
                                                     i18nKey="matching.group.pupil.grade"
                                                     values={{ grade: formatGradeRange(grade, grade) }}
-                                                    components={[<span className="font-semibold" />]}
+                                                    components={[
+                                                        <span className="font-semibold" />,
+                                                        <button type="button" onClick={() => setIsEditGradeOpen(true)} className="underline" />,
+                                                    ]}
                                                 />
                                             </Typography>
                                         )}
@@ -208,6 +232,7 @@ const PupilGroup = () => {
                         </div>
                     </div>
                 )}
+                {grade && <EditGradeModal grade={grade} isOpen={isEditGradeOpen} onOpenChange={setIsEditGradeOpen} onSave={handleOnGradeChange} />}
             </WithNavigation>
         </AsNavigationItem>
     );
