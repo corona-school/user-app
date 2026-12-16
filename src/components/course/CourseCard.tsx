@@ -99,17 +99,16 @@ export const CourseCard = ({
             }}
             className={cn(
                 'relative flex w-full max-w-[342px] shrink-0 flex-col gap-4 overflow-hidden rounded-xl bg-primary-lighter pb-6 text-primary shadow-[0px_3px_4px_0px_rgba(0,0,0,0.1)] md:w-[336px]',
-                onClick &&
-                    'cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [@media(hover:hover)]:hover:bg-accent-dark',
+                onClick && 'cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
                 className
             )}
         >
             <div className="relative h-[171px] w-full shrink-0 bg-primary-light md:h-[192px]">
                 {image && <img src={image} alt="" className="absolute inset-0 size-full object-cover" />}
-                <div className="absolute left-4 right-4 top-3 flex items-start justify-between gap-2">
-                    <div className="flex min-w-0 flex-col items-start gap-2">
+                <div className="absolute left-4 right-4 top-3 flex items-start justify-between">
+                    <div className="flex flex-col items-start gap-2">
                         {statuses.map((status) => (
-                            <CourseStatusBadge key={status} status={status} seatsLeft={seatsLeft} className="min-h-[26px] py-1.5" />
+                            <CourseStatusBadge key={status} status={status} seatsLeft={seatsLeft} className="h-[26px]" />
                         ))}
                     </div>
                     {showMenu && <CourseCardMenu onDuplicate={onDuplicate} onEdit={onEdit} onDelete={onDelete} />}
