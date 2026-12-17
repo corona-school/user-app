@@ -56,6 +56,8 @@ export const RESULT_CACHE_ACTIVE = (window.liveConfig?.RUNTIME_RESULT_CACHE_ACTI
 export const SERVICE_WORKER_ACTIVE = (window.liveConfig?.RUNTIME_SERVICE_WORKER_ACTIVE ?? 'false') === 'true';
 export const SCHOOL_SEARCH_ACTIVE = (window.liveConfig?.RUNTIME_SCHOOL_SEARCH_ACTIVE ?? 'false') === 'true';
 export const REFERRALS_ACTIVE = (window.liveConfig?.RUNTIME_REFERRALS_ACTIVE ?? process.env.REACT_APP_REFERRALS_ACTIVE ?? 'false') === 'true';
+// ISO date (e.g. 2027-01-04) until which users are told that there are fewer appointments during the holidays. Unset = notice hidden
+export const HOLIDAY_APPOINTMENTS_UNTIL = window.liveConfig?.RUNTIME_HOLIDAY_APPOINTMENTS_UNTIL ?? process.env.REACT_APP_HOLIDAY_APPOINTMENTS_UNTIL;
 export const LESSON_PLAN_GENERATOR_ACTIVE =
     (window.liveConfig?.RUNTIME_LESSON_PLAN_GENERATOR_ACTIVE ?? process.env.REACT_APP_LESSON_PLAN_GENERATOR_ACTIVE ?? 'false') === 'true';
 

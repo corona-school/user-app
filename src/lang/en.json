@@ -488,7 +488,12 @@
                 "descriptionPupil": "In a short, friendly video call (15 minutes) we would like to get to know you a little. This will help us find the right help for you. You don't have to prepare anything.",
                 "descriptionStudent": "In a short, friendly video call\n(approx. 30 minutes) we would like to get to know you a little.",
                 "messagePupil": "\"You can ask us anything - we're here for you.\"",
-                "messageStudent": "\"We will answer all your questions and\ndiscuss the engagement opportunities.\""
+                "messageStudent": "\"We will answer all your questions and\ndiscuss the engagement opportunities.\"",
+                "holidayNotice": {
+                    "title": "Fewer appointments at the moment",
+                    "description": "The Lern-Fair team is also taking a little break over the holidays.\nFrom {{date}}, more appointments will be available again.",
+                    "button": "Got it"
+                }
             },
             "emailOwner": {
                 "title": "Which email address should we use?",

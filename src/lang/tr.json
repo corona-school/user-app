@@ -485,7 +485,12 @@
                 "descriptionPupil": "Kısa, arkadaşça bir video görüşmesinde (15 dakika) sizi biraz tanımak istiyoruz. Bu, sizin için doğru yardımı bulmamıza yardımcı olacaktır. Hiçbir şey hazırlamanıza gerek yok.",
                 "descriptionStudent": "Kısa, dostça bir video görüşmesinde\n(yaklaşık 30 dakika) sizi biraz tanımak isteriz.",
                 "messagePupil": "\"Bize her şeyi sorabilirsiniz - sizin için buradayız.\"",
-                "messageStudent": "\"Tüm sorularınızı yanıtlayacağız ve\nkatılım fırsatlarını görüşmek üzere.\""
+                "messageStudent": "\"Tüm sorularınızı yanıtlayacağız ve\nkatılım fırsatlarını görüşmek üzere.\"",
+                "holidayNotice": {
+                    "title": "Şu anda daha az randevu var",
+                    "description": "Lern-Fair ekibi de tatillerde biraz mola veriyor.\n{{date}} itibarıyla yeniden daha fazla randevu olacak.",
+                    "button": "Anladım"
+                }
             },
             "emailOwner": {
                 "title": "Hangi e-posta adresini kullanacağız?",

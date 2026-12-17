@@ -18,12 +18,14 @@ import { useRegistrationForm } from './useRegistrationForm';
 import { DialogTitle } from '@radix-ui/react-dialog';
 import PortraitsStudentScreeners from '@/assets/images/registration/portraits_huh.png';
 import PortraitsPupilScreeners from '@/assets/images/registration/portraits_sus.png';
+import { HolidayAppointmentsModal, isHolidayAppointmentsNoticeActive } from '@/modals/HolidayAppointmentsModal';
 
 interface BookAppointmentProps extends RegistrationStepProps {}
 
 export const BookAppointment = ({ onNext, onBack }: BookAppointmentProps) => {
     const [showCalendar, setShowCalendar] = useState(false);
     const [isFaqModalOpen, setIsFaqModalOpen] = useState(false);
+    const [isHolidayModalOpen, setIsHolidayModalOpen] = useState(false);
     const [isLoadingCalendar, setIsLoadingCalendar] = useState(true);
     const { t } = useTranslation();
     const { form, refetchProfile } = useRegistrationForm();
@@ -48,12 +50,19 @@ export const BookAppointment = ({ onNext, onBack }: BookAppointmentProps) => {
     const eventCategory = `${isPupil ? 'SuS' : 'HuH'} Registration`;
 
     const handleOnOpenCalendly = () => {
-        setShowCalendar(true);
         trackEvent({
             category: eventCategory,
             action: 'Page "Book Appointment"',
             name: 'Button Click - Book an appointment',
         });
+
+        if (isHolidayAppointmentsNoticeActive()) setIsHolidayModalOpen(true);
+        else setShowCalendar(true);
+    };
+
+    const handleOnHolidayModalOpenChange = (isOpen: boolean) => {
+        setIsHolidayModalOpen(isOpen);
+        if (!isOpen) setShowCalendar(true);
     };
 
     const handleOnOpenFaqModal = () => {
@@ -216,6 +225,7 @@ export const BookAppointment = ({ onNext, onBack }: BookAppointmentProps) => {
                     </Button>
                 </div>
             </Modal>
+            <HolidayAppointmentsModal isOpen={isHolidayModalOpen} onOpenChange={handleOnHolidayModalOpenChange} />
         </RegistrationStep>
     );
 };
