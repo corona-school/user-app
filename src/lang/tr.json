@@ -485,7 +485,12 @@
                 "descriptionPupil": "Kısa, arkadaşça bir video görüşmesinde (15 dakika) sizi biraz tanımak istiyoruz. Bu, sizin için doğru yardımı bulmamıza yardımcı olacaktır. Hiçbir şey hazırlamanıza gerek yok.",
                 "descriptionStudent": "Kısa, dostça bir video görüşmesinde\n(yaklaşık 30 dakika) sizi biraz tanımak isteriz.",
                 "messagePupil": "\"Bize her şeyi sorabilirsiniz - sizin için buradayız.\"",
-                "messageStudent": "\"Tüm sorularınızı yanıtlayacağız ve\nkatılım fırsatlarını görüşmek üzere.\""
+                "messageStudent": "\"Tüm sorularınızı yanıtlayacağız ve\nkatılım fırsatlarını görüşmek üzere.\"",
+                "holidayNotice": {
+                    "title": "Şu anda daha az randevu var",
+                    "description": "Lern-Fair ekibi de tatillerde biraz mola veriyor.\n{{date}} itibarıyla yeniden daha fazla randevu olacak.",
+                    "button": "Anladım"
+                }
             },
             "emailOwner": {
                 "title": "Hangi e-posta adresini kullanacağız?",
@@ -925,7 +930,7 @@
             "header": "Öğrenciyi kurstan çıkarma",
             "remove": "Kaldırmak",
             "success": "Başarılı bir şekilde öğrenci kaldırıldı",
-            "error": "Öğrenci:in kaldırılamadı"
+            "error": "Öğrenci kaldırılamadı"
         },
         "removeFromCourse": "Kurstan çıkarma",
         "addToCourse": "Kursa ekle",
@@ -1051,7 +1056,7 @@
             "buttons": {
                 "requestMatchStudent": "Yeni bir öğrenme çifti oluşturun",
                 "recommend": "Şimdi tavsiye et",
-                "requestFirstMatchPupil": "Öğrenme ortağı: alındı",
+                "requestFirstMatchPupil": "Öğrenme ortağı bul",
                 "requestMoreMatchesPupil": "Daha fazla öğrenme ortağı edinin"
             },
             "badges": {
@@ -1093,13 +1098,13 @@
             "buttons": ["Evet", "Hayır"],
             "title": "Hâlâ desteğe ihtiyacınız var mı?",
             "subtitle": "Destek için",
-            "content": "Du bist nun oben auf unserer Warteliste und wir können dich bald mit einem:r Lernpartner:in verbinden. Brauchst du immer noch Hilfe in den Fächern {{subjectSchüler}}. Wenn du “Nein” klickst oder dich nicht innerhalb von  <b>14 Tagen </b> bei uns meldest, vergeben wir deinen Platz an andere Schüler:innen."
+            "content": "Artık bekleme listemizin en başındasın ve seni yakında bir öğrenme ortağıyla buluşturabiliriz. {{subjectSchüler}} derslerinde hâlâ yardıma ihtiyacın var mı? “Hayır”a tıklarsan veya <b>14 gün</b> içinde bize dönüş yapmazsan, yerini başka öğrencilere vereceğiz."
         },
         "kontaktSchüler": {
             "buttons": ["Öğrenme ortağını görüntüle"],
             "subtitle": "1:1 öğrenme desteği",
             "title": "Yeni öğrenme ortakları",
-            "content": "Es ist endlich so weit, wir haben eine:n Lernpartner:in für dich gefunden! {{nameHelfer}} kann dich ab sofort in {{subjectHelfer}} unterstützen. Bitte nehme Kontakt mit {{nameHelfer}} auf und vereinbare ein erstes Treffen. "
+            "content": "Sonunda zamanı geldi, sana bir öğrenme ortağı bulduk! {{nameHelfer}} bundan sonra sana {{subjectHelfer}} konusunda destek olabilir. Lütfen {{nameHelfer}} ile iletişime geç ve ilk buluşmanızı ayarla."
         },
         "angeforderteBescheinigung": {
             "buttons": ["Bilgileri onaylayın"],
@@ -1131,7 +1136,7 @@
             "buttons": ["Öğrenme ortağını görüntüle"],
             "title": "Yeni öğrenme ortakları",
             "subtitle": "1:1 öğrenme desteği",
-            "content": "Es ist soweit, wir haben eine:n Schüler:in für dich gefunden! {{nameSchüler}} freut sich schon sehr auf deine Unterstützung. Bitte nehme Kontakt mit {{nameSchüler}} auf und vereinbare ein erstes Treffen."
+            "content": "Zamanı geldi, senin için bir öğrenci bulduk! {{nameSchüler}} desteğin için şimdiden çok heyecanlı. Lütfen {{nameSchüler}} ile iletişime geç ve ilk buluşmanızı ayarla."
         },
         "homeworkHelpStudent": {
             "buttons": ["Ev Ödevi Yardımı (Zoom Kaydı)"],
@@ -1396,7 +1401,7 @@
                 "btn": "Çifti iptal et",
                 "tooltip": "Bir sebep göstermelisiniz.",
                 "otherFreeText": "Sebep:",
-                "infoCallout": "Deine Auswahl und dein Kommentar werden nur an Lern-Fair gesendet. Dein:e Lernpartner:in {{partnerName}} kann diese nicht lesen"
+                "infoCallout": "Seçimin ve yorumun yalnızca Lern-Fair'e gönderilir. Öğrenme ortağın {{partnerName}} bunları okuyamaz."
             },
             "warningModal": {
                 "title": "Emin misin?",
@@ -2301,11 +2306,11 @@
         "error": "Parola değiştirilirken bir hata oluştu"
     },
     "formalEducation": {
-        "teacher": "Lehrer:in",
-        "specialEducationTeacher": "Sonderpädagoge:in",
-        "earlyChildhoodEducator": "Erzieher:in",
-        "socialWorker": "Sozialpädagoge:in",
-        "childAndAdolescentPsychologist": "Kinder- und Jugendpsychologe:in",
+        "teacher": "Öğretmen",
+        "specialEducationTeacher": "Özel eğitim öğretmeni",
+        "earlyChildhoodEducator": "Okul öncesi eğitmeni",
+        "socialWorker": "Sosyal pedagog",
+        "childAndAdolescentPsychologist": "Çocuk ve ergen psikoloğu",
         "other": "Diğer"
     },
     "specialTeachingExperience": {

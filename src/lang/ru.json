@@ -485,7 +485,12 @@
                 "descriptionPupil": "В коротком дружеском видеозвонке (15 минут) мы хотели бы немного узнать вас. Это поможет нам найти для вас подходящую помощь. Вам не нужно ничего готовить.",
                 "descriptionStudent": "В коротком дружеском видеозвонке\n(около 30 минут) мы хотели бы немного познакомиться с вами.",
                 "messagePupil": "\"Вы можете спросить нас о чем угодно - мы здесь для вас\".",
-                "messageStudent": "\"Мы ответим на все ваши вопросы и\nобсудим возможности участия\"."
+                "messageStudent": "\"Мы ответим на все ваши вопросы и\nобсудим возможности участия\".",
+                "holidayNotice": {
+                    "title": "Сейчас меньше свободных встреч",
+                    "description": "Команда Lern-Fair тоже немного отдыхает в праздники.\nС {{date}} снова будет больше свободных встреч.",
+                    "button": "Понятно"
+                }
             },
             "emailOwner": {
                 "title": "Какой адрес электронной почты мы используем?",
@@ -1051,7 +1056,7 @@
             "buttons": {
                 "requestMatchStudent": "Сформировать новую учебную пару",
                 "recommend": "Рекомендовать сейчас",
-                "requestFirstMatchPupil": "партнёр по обучению получить",
+                "requestFirstMatchPupil": "Найти партнёра по обучению",
                 "requestMoreMatchesPupil": "партнёр по обучению Получить больше"
             },
             "badges": {
@@ -1093,13 +1098,13 @@
             "buttons": ["Да", "Нет"],
             "title": "Вам все еще нужна поддержка?",
             "subtitle": "Поддержка",
-            "content": "Du bist nun oben auf unserer Warteliste und wir können dich bald mit einem:r Lernpartner:in verbinden. Brauchst du immer noch Hilfe in den Fächern {{subjectSchüler}}. Wenn du “Nein” klickst oder dich nicht innerhalb von  <b>14 Tagen </b> bei uns meldest, vergeben wir deinen Platz an andere Schüler:innen."
+            "content": "Ты теперь в начале нашего списка ожидания, и скоро мы сможем познакомить тебя с партнёром по обучению. Тебе всё ещё нужна помощь по предметам {{subjectSchüler}}? Если ты нажмёшь «Нет» или не ответишь нам в течение <b>14 дней</b>, мы отдадим твоё место другим ученикам."
         },
         "kontaktSchüler": {
             "buttons": ["партнёр по обучению Посмотреть"],
             "subtitle": "Помощь в обучении 1:1",
             "title": "Новый партнёр по обучению",
-            "content": "Es ist endlich so weit, wir haben eine:n Lernpartner:in für dich gefunden! {{nameHelfer}} kann dich ab sofort in {{subjectHelfer}} unterstützen. Bitte nehme Kontakt mit {{nameHelfer}} auf und vereinbare ein erstes Treffen. "
+            "content": "Наконец-то: мы нашли для тебя партнёра по обучению! {{nameHelfer}} уже сейчас может помогать тебе по предметам {{subjectHelfer}}. Пожалуйста, свяжись с {{nameHelfer}} и договорись о первой встрече."
         },
         "angeforderteBescheinigung": {
             "buttons": ["Подтверждение деталей"],
@@ -1125,13 +1130,13 @@
             "buttons": ["Сообщить о проблеме"],
             "subtitle": "Помощь в обучении 1:1",
             "title": "одному партнёр по обучению Мы ищем вас!",
-            "content": "ученик  Lern-Fair Спасибо, что хотите поддержать a:n в ! Мы свяжем вас с человеком, который соответствует указанным вами предметам или группам. одному  ученик Как правило, мы свяжемся с вами по электронной почте в течение недели и предложим подходящие варианты."
+            "content": "Мы ждём человека, который подходит к указанным тобой предметам и классам. В зависимости от предметов это может занять разное время. По самым востребованным предметам, таким как немецкий как второй язык, немецкий или математика, это часто всего несколько дней. По более редким предметам это может занять и несколько недель. В любом случае мы свяжемся с тобой по электронной почте. Ты можешь в любой момент изменить свой запрос и указать другие предметы."
         },
         "kontaktStudent": {
             "buttons": ["партнёр по обучению Посмотреть"],
             "title": "Новый партнёр по обучению",
             "subtitle": "Помощь в обучении 1:1",
-            "content": "Es ist soweit, wir haben eine:n Schüler:in für dich gefunden! {{nameSchüler}} freut sich schon sehr auf deine Unterstützung. Bitte nehme Kontakt mit {{nameSchüler}} auf und vereinbare ein erstes Treffen."
+            "content": "Готово: мы нашли для тебя ученика! {{nameSchüler}} очень ждёт твоей поддержки. Пожалуйста, свяжись с {{nameSchüler}} и договорись о первой встрече."
         },
         "homeworkHelpStudent": {
             "buttons": ["В помощь к домашнему заданию\n(Регистрация Zoom)"],
@@ -1396,7 +1401,7 @@
                 "btn": "Разогнать учебную пару",
                 "tooltip": "Вы должны указать причину.",
                 "otherFreeText": "Причина:",
-                "infoCallout": "Deine Auswahl und dein Kommentar werden nur an Lern-Fair gesendet. Dein:e Lernpartner:in {{partnerName}} kann diese nicht lesen"
+                "infoCallout": "Твой выбор и комментарий отправляются только в Lern-Fair. Твой партнёр по обучению {{partnerName}} не сможет их прочитать."
             },
             "warningModal": {
                 "title": "Вы уверены?",
@@ -1410,7 +1415,7 @@
                 "ghosted": "партнёр по обучению Я не ответил",
                 "isOfNoHelp": "партнёр по обучению Я не смог помочь своему",
                 "noMoreTime": "партнёр по обучению У меня больше нет времени, чтобы поддерживать свою",
-                "noMoreHelpNeeded": "партнёр по обучению My:e больше не нуждается в поддержке",
+                "noMoreHelpNeeded": "Моему партнёру по обучению больше не нужна поддержка",
                 "personalIssues": "У нас были трудности на межличностном уровне",
                 "scheduleIssues": "Мы не смогли найти никаких общих дат",
                 "technicalIssues": "У нас возникли технические трудности",
@@ -2305,11 +2310,11 @@
         "error": "При смене пароля произошла ошибка"
     },
     "formalEducation": {
-        "teacher": "Lehrer:in",
-        "specialEducationTeacher": "Sonderpädagoge:in",
-        "earlyChildhoodEducator": "Erzieher:in",
-        "socialWorker": "Sozialpädagoge:in",
-        "childAndAdolescentPsychologist": "Kinder- und Jugendpsychologe:in",
+        "teacher": "Учитель",
+        "specialEducationTeacher": "Специальный педагог",
+        "earlyChildhoodEducator": "Воспитатель",
+        "socialWorker": "Социальный педагог",
+        "childAndAdolescentPsychologist": "Детский и подростковый психолог",
         "other": "Разное"
     },
     "specialTeachingExperience": {

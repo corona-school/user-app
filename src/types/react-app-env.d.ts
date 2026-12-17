@@ -47,6 +47,7 @@ declare interface Window {
         readonly RUNTIME_GOOGLE_CLIENT_ID: string;
         readonly RUNTIME_REFERRALS_ACTIVE: string;
         readonly RUNTIME_LESSON_PLAN_GENERATOR_ACTIVE: string;
+        readonly RUNTIME_HOLIDAY_APPOINTMENTS_NOTICE_ACTIVE?: 'true' | 'false';
         readonly RUNTIME_HOMEWORK_HELP_COURSE: string;
         readonly RUNTIME_TEST_STUDENT_ID: string;
         readonly RUNTIME_EMAIL_VERIFICATION_UNAVAILABLE: string;

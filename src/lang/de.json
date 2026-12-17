@@ -576,7 +576,12 @@
                         "question": "Welche Sprache wird gesprochen?",
                         "answer": "Die Nachhilfe findet in der Regel auf Deutsch statt, da sich unser Angebot an Schüler*innen im deutschen Schulsystem richtet. Auch das Kennenlerngespräch führen wir daher auf Deutsch. So können wir auch gleich gemeinsam schauen, ob das Sprachniveau passt."
                     }
-                ]
+                ],
+                "holidayNotice": {
+                    "title": "Aktuell weniger Termine",
+                    "description": "Auch das Lern-Fair Team macht etwas Pause an den Feiertagen.\nAb dem {{date}} kommen wieder mehr Termine.",
+                    "button": "Alles klar"
+                }
             },
             "emailOwner": {
                 "title": "Welche E-Mail Adresse nutzen wir?",
