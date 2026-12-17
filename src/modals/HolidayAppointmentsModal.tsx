@@ -2,15 +2,15 @@ import { DateTime } from 'luxon';
 import { useTranslation } from 'react-i18next';
 import { BaseModalProps, Modal, ModalTitle } from '@/components/Modal';
 import { Button } from '@/components/Button';
-import { HOLIDAY_APPOINTMENTS_UNTIL } from '@/config';
+import { HOLIDAY_APPOINTMENTS_NOTICE_ACTIVE } from '@/config';
 
-const holidayAppointmentsUntil = HOLIDAY_APPOINTMENTS_UNTIL ? DateTime.fromISO(HOLIDAY_APPOINTMENTS_UNTIL) : null;
+const HOLIDAY_APPOINTMENTS_UNTIL = DateTime.fromISO('2027-01-04');
 
-export const isHolidayAppointmentsNoticeActive = () => !!holidayAppointmentsUntil?.isValid && DateTime.now() < holidayAppointmentsUntil;
+export const isHolidayAppointmentsNoticeActive = () => HOLIDAY_APPOINTMENTS_NOTICE_ACTIVE;
 
 export const HolidayAppointmentsModal = ({ isOpen, onOpenChange }: BaseModalProps) => {
     const { t, i18n } = useTranslation();
-    const date = holidayAppointmentsUntil?.setLocale(i18n.language).toLocaleString({ day: 'numeric', month: 'long' });
+    const date = HOLIDAY_APPOINTMENTS_UNTIL.setLocale(i18n.language).toLocaleString({ day: 'numeric', month: 'long' });
 
     return (
         <Modal size="sm" isOpen={isOpen} onOpenChange={onOpenChange} className="rounded-md border-gray-300 text-primary">

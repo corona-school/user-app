@@ -579,7 +579,7 @@
                 ],
                 "holidayNotice": {
                     "title": "Aktuell weniger Termine",
-                    "description": "Auch das Lern-Fair Team macht etwas Pause an den Feiertagen.\nAb dem {{date}} sind wieder mehr Termine zur Verfügung.",
+                    "description": "Auch das Lern-Fair Team macht etwas Pause an den Feiertagen.\nAb dem {{date}} kommen wieder mehr Termine.",
                     "button": "Alles klar"
                 }
             },
