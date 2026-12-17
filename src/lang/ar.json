@@ -1047,7 +1047,7 @@
             "buttons": {
                 "requestMatchStudent": "تشكيل زوج تعلم جديد",
                 "recommend": "يوصي الآن",
-                "requestFirstMatchPupil": "شريك تعلُّم الاستلام",
+                "requestFirstMatchPupil": "احصل على شريك تعلّم",
                 "requestMoreMatchesPupil": "شريك تعلُّم احصل على المزيد"
             },
             "badges": {
@@ -1089,13 +1089,13 @@
             "buttons": ["نعم", "لا"],
             "title": "هل ما زلت بحاجة إلى الدعم؟",
             "subtitle": "دعم",
-            "content": "Du bist nun oben auf unserer Warteliste und wir können dich bald mit einem:r Lernpartner:in verbinden. Brauchst du immer noch Hilfe in den Fächern {{subjectSchüler}}. Wenn du “Nein” klickst oder dich nicht innerhalb von  <b>14 Tagen </b> bei uns meldest, vergeben wir deinen Platz an andere Schüler:innen."
+            "content": "أنت الآن في مقدمة قائمة الانتظار لدينا، ويمكننا قريبًا أن نربطك بشريك تعلّم. هل ما زلت بحاجة إلى مساعدة في {{subjectSchüler}}؟ إذا ضغطت على “لا” أو لم تتواصل معنا خلال <b>14 يومًا</b>، فسنعطي مكانك لتلاميذ آخرين."
         },
         "kontaktSchüler": {
             "buttons": ["عرض شريك التعلم"],
             "subtitle": "دعم تعليمي 1:1",
             "title": "شركاء التعلم الجدد",
-            "content": "Es ist endlich so weit, wir haben eine:n Lernpartner:in für dich gefunden! {{nameHelfer}} kann dich ab sofort in {{subjectHelfer}} unterstützen. Bitte nehme Kontakt mit {{nameHelfer}} auf und vereinbare ein erstes Treffen. "
+            "content": "لقد حان الوقت أخيرًا، وجدنا لك شريك تعلّم! يمكن لـ{{nameHelfer}} أن يدعمك في {{subjectHelfer}} من الآن فصاعدًا. يُرجى التواصل مع {{nameHelfer}} وتحديد موعد لأول لقاء."
         },
         "angeforderteBescheinigung": {
             "buttons": ["تأكيد التفاصيل"],
@@ -1127,7 +1127,7 @@
             "buttons": ["عرض شريك التعلم"],
             "title": "شركاء التعلم الجدد",
             "subtitle": "دعم تعليمي 1:1",
-            "content": "Es ist soweit, wir haben eine:n Schüler:in für dich gefunden! {{nameSchüler}} freut sich schon sehr auf deine Unterstützung. Bitte nehme Kontakt mit {{nameSchüler}} auf und vereinbare ein erstes Treffen."
+            "content": "لقد حان الوقت، وجدنا لك تلميذًا! {{nameSchüler}} يتطلع كثيرًا إلى دعمك. يُرجى التواصل مع {{nameSchüler}} وتحديد موعد لأول لقاء."
         },
         "homeworkHelpStudent": {
             "buttons": ["المساعدة في الواجبات المنزلية\n(تسجيل زووم)"],
@@ -1392,7 +1392,7 @@
                 "btn": "حل زوج التعلم",
                 "tooltip": "يجب أن تقدم سبباً.",
                 "otherFreeText": "السبب:",
-                "infoCallout": "Deine Auswahl und dein Kommentar werden nur an Lern-Fair gesendet. Dein:e Lernpartner:in {{partnerName}} kann diese nicht lesen"
+                "infoCallout": "يتم إرسال اختيارك وتعليقك إلى Lern-Fair فقط. لا يمكن لشريك التعلّم {{partnerName}} قراءتهما."
             },
             "warningModal": {
                 "title": "هل أنت متأكد؟",
@@ -2297,11 +2297,11 @@
         "error": "حدث خطأ عند تغيير كلمة المرور"
     },
     "formalEducation": {
-        "teacher": "Lehrer:in",
-        "specialEducationTeacher": "Sonderpädagoge:in",
-        "earlyChildhoodEducator": "Erzieher:in",
-        "socialWorker": "Sozialpädagoge:in",
-        "childAndAdolescentPsychologist": "Kinder- und Jugendpsychologe:in",
+        "teacher": "معلّم",
+        "specialEducationTeacher": "معلّم تربية خاصة",
+        "earlyChildhoodEducator": "مربٍّ في مرحلة الطفولة المبكرة",
+        "socialWorker": "أخصائي اجتماعي تربوي",
+        "childAndAdolescentPsychologist": "أخصائي نفسي للأطفال والمراهقين",
         "other": "آخر"
     },
     "specialTeachingExperience": {

@@ -1054,7 +1054,7 @@
             "buttons": {
                 "requestMatchStudent": "Form a new learning pair",
                 "recommend": "Recommend now",
-                "requestFirstMatchPupil": "Learning partner:in receive",
+                "requestFirstMatchPupil": "Get a learning partner",
                 "requestMoreMatchesPupil": "Receive further learning partners"
             },
             "badges": {
@@ -1096,13 +1096,13 @@
             "buttons": ["Yes", "No"],
             "title": "Do you still need support?",
             "subtitle": "Support",
-            "content": "Du bist nun oben auf unserer Warteliste und wir können dich bald mit einem:r Lernpartner:in verbinden. Brauchst du immer noch Hilfe in den Fächern {{subjectSchüler}}. Wenn du “Nein” klickst oder dich nicht innerhalb von  <b>14 Tagen </b> bei uns meldest, vergeben wir deinen Platz an andere Schüler:innen."
+            "content": "You are now at the top of our waiting list and we can soon connect you with a learning partner. Do you still need help in {{subjectSchüler}}? If you click “No” or don't get back to us within <b>14 days</b>, we will give your place to other pupils."
         },
         "kontaktSchüler": {
             "buttons": ["View learning partner"],
             "subtitle": "1:1 learning support",
             "title": "New learning partners",
-            "content": "Es ist endlich so weit, wir haben eine:n Lernpartner:in für dich gefunden! {{nameHelfer}} kann dich ab sofort in {{subjectHelfer}} unterstützen. Bitte nehme Kontakt mit {{nameHelfer}} auf und vereinbare ein erstes Treffen. "
+            "content": "The time has finally come, we have found a learning partner for you! {{nameHelfer}} can support you in {{subjectHelfer}} from now on. Please get in touch with {{nameHelfer}} and arrange a first meeting."
         },
         "angeforderteBescheinigung": {
             "buttons": ["Confirm information"],
@@ -1128,13 +1128,13 @@
             "buttons": ["Report a problem"],
             "subtitle": "1:1 learning support",
             "title": "We are looking for a learning partner for you!",
-            "content": "Thank you for wanting to support a:n pupil at Lern-Fair ! We will put you in touch with someone who:r matches the subjects or year groups you have specified. We will usually get back to you by email within a week with a:r suitable pupil."
+            "content": "We are waiting for someone who matches the subjects and grades you have specified. Depending on the subjects, this can take a different amount of time. For the subjects most in demand, such as German as a second language, German or maths, it often only takes a few days. For less common subjects, it can also take a few weeks. Either way, we will get in touch by email. You can change your request and add other subjects at any time."
         },
         "kontaktStudent": {
             "buttons": ["View learning partner"],
             "title": "New learning partners",
             "subtitle": "1:1 learning support",
-            "content": "Es ist soweit, wir haben eine:n Schüler:in für dich gefunden! {{nameSchüler}} freut sich schon sehr auf deine Unterstützung. Bitte nehme Kontakt mit {{nameSchüler}} auf und vereinbare ein erstes Treffen."
+            "content": "The time has come, we have found a pupil for you! {{nameSchüler}} is really looking forward to your support. Please get in touch with {{nameSchüler}} and arrange a first meeting."
         },
         "homeworkHelpStudent": {
             "buttons": ["To the homework help\n(Zoom registration)"],
@@ -1252,7 +1252,7 @@
                 "noMatches": "You do not (yet) have a learning partner.",
                 "noDissolvedMatches": "You have no resolved learning pairs.",
                 "noRequestsTutee": "We are not looking for a learning partner for you right now.",
-                "noRequestsTutor": "We are not currently looking for a new/further learning partner for you. If you would like to be connected with a:r (further) pupil to support them, click on the 'Create learning pair' button."
+                "noRequestsTutor": "We are not currently looking for a new or additional learning partner for you. If you would like to be connected with another pupil to support them, click the 'Create learning pair' button."
             }
         },
         "wizard": {
@@ -1399,7 +1399,7 @@
                 "btn": "Dissolve learning pair",
                 "tooltip": "You must give a reason.",
                 "otherFreeText": "Reason:",
-                "infoCallout": "Deine Auswahl und dein Kommentar werden nur an Lern-Fair gesendet. Dein:e Lernpartner:in {{partnerName}} kann diese nicht lesen"
+                "infoCallout": "Your selection and your comment are only sent to Lern-Fair. Your learning partner {{partnerName}} cannot read them."
             },
             "warningModal": {
                 "title": "Are you sure?",
@@ -1469,7 +1469,7 @@
         },
         "adHocMeeting": {
             "title": "Start meeting now",
-            "infoText": " We will inform your:e pupil by email as soon as you start the meeting.",
+            "infoText": " We will inform your pupil by email as soon as you start the meeting.",
             "browser": "Continue in the browser",
             "zoomClient": "Open in Zoom"
         },
@@ -1570,7 +1570,7 @@
                 "languageTooltip": "In these courses, you will help learners to quickly find their way around everyday life in German. Together you will practise pronunciation, expand your vocabulary and practise grammar.",
                 "focusTooltip": "You accompany your participants through exciting courses on important topics that will strengthen them in their everyday lives and for their future. Throughout the year, the courses cover important topics such as social media, education, bullying and mental health.",
                 "instructor": "Instructor",
-                "mentor": "Mentor:in",
+                "mentor": "Mentor",
                 "searchInstructorsPlaceholder": "Search for name or enter e-mail",
                 "customMembersCount": "Own",
                 "courseSubjectTooltip": "Choose the subject that best suits this course. You can only choose one subject.",
@@ -1786,7 +1786,7 @@
     "introduction": {
         "courseTypes": {
             "groupCourses": "In our courses, you have the opportunity to help several pupils at once. We offer various course formats:",
-            "oneToOneLearningSupport": "With Lern-Fair tutoring, we connect you with a:r pupil to form a learning pair. These pupils have a particular need for one-to-one help with school subjects."
+            "oneToOneLearningSupport": "With Lern-Fair tutoring, we connect you with a pupil to form a learning pair. These pupils have a particular need for one-to-one help with school subjects."
         },
         "toast": {
             "success": "Request sent successfully",
@@ -1972,7 +1972,7 @@
             "state_manual": "Manual",
             "state_awaiting": "Waiting for confirmation",
             "state_approved": "Confirmed",
-            "reasonBtnDisabled": "Your:e pupil must still confirm your certificate.",
+            "reasonBtnDisabled": "Your pupil still has to confirm your certificate.",
             "error": "An error occurred during the download",
             "download": "Download",
             "download_certificate": "Download certificate",
@@ -2308,11 +2308,11 @@
         "error": "An error occurred when changing the password"
     },
     "formalEducation": {
-        "teacher": "Lehrer:in",
-        "specialEducationTeacher": "Sonderpädagoge:in",
-        "earlyChildhoodEducator": "Erzieher:in",
-        "socialWorker": "Sozialpädagoge:in",
-        "childAndAdolescentPsychologist": "Kinder- und Jugendpsychologe:in",
+        "teacher": "Teacher",
+        "specialEducationTeacher": "Special education teacher",
+        "earlyChildhoodEducator": "Early childhood educator",
+        "socialWorker": "Social pedagogue",
+        "childAndAdolescentPsychologist": "Child and adolescent psychologist",
         "other": "Other"
     },
     "specialTeachingExperience": {

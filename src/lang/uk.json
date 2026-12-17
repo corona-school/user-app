@@ -1,7 +1,7 @@
 {
     "appointment": {
         "toast": {
-            "createOneAppointmentSuccess": "Зустріч було успішно створено, а student:in було проінформовано електронною поштою.",
+            "createOneAppointmentSuccess": "Зустріч успішно створено, а учня повідомлено електронною поштою.",
             "createAppointmentsSuccess": "Зустрічі були успішно створені, а студенти були проінформовані електронною поштою."
         },
         "empty": {
@@ -909,7 +909,7 @@
         },
         "waitinglist": {
             "toast": "Студента додано до курсу.",
-            "error": "Не вдалося додати Student:in.",
+            "error": "Не вдалося додати учня.",
             "leaveWaitinglist": "Залишити лист очікування",
             "joinMember": "Ви перебуваєте у списку очікування на цей курс.",
             "noPupilsOnWaitinglist": "У списку очікування немає студентів."
@@ -924,14 +924,14 @@
         "removeParticipantFromCourseModal": {
             "header": "Видалити студента з курсу",
             "remove": "Видалити",
-            "success": "Student:in успішно видалено",
-            "error": "Student:in не вдалося видалити"
+            "success": "Учня успішно видалено",
+            "error": "Не вдалося видалити учня"
         },
         "removeFromCourse": "Видалити з курсу",
         "addToCourse": "Додати до курсу",
         "prospectList": {
             "toast": "Студента додано до курсу.",
-            "error": "Не вдалося додати Student:in.",
+            "error": "Не вдалося додати учня.",
             "noProspects": "Немає зацікавлених осіб, які зв'язалися з вами через чат.",
             "description": "Тут ви можете побачити зацікавлених осіб, які зв'язалися з вами через чат."
         },
@@ -1051,7 +1051,7 @@
             "buttons": {
                 "requestMatchStudent": "Сформуйте нову навчальну пару",
                 "recommend": "Рекомендувати зараз",
-                "requestFirstMatchPupil": "Партнер по навчанню:в отриманні",
+                "requestFirstMatchPupil": "Знайти партнера з навчання",
                 "requestMoreMatchesPupil": "Отримайте партнерів для подальшого навчання"
             },
             "badges": {
@@ -1093,13 +1093,13 @@
             "buttons": ["Так.", "Ні."],
             "title": "Вам все ще потрібна підтримка?",
             "subtitle": "Підтримка для",
-            "content": "Du bist nun oben auf unserer Warteliste und wir können dich bald mit einem:r Lernpartner:in verbinden. Brauchst du immer noch Hilfe in den Fächern {{subjectSchüler}}. Wenn du “Nein” klickst oder dich nicht innerhalb von  <b>14 Tagen </b> bei uns meldest, vergeben wir deinen Platz an andere Schüler:innen."
+            "content": "Тепер ти на початку нашого списку очікування, і незабаром ми зможемо познайомити тебе з партнером з навчання. Тобі все ще потрібна допомога з предметів {{subjectSchüler}}? Якщо ти натиснеш «Ні» або не відповіси нам протягом <b>14 днів</b>, ми віддамо твоє місце іншим учням."
         },
         "kontaktSchüler": {
             "buttons": ["Переглянути партнера по навчанню"],
             "subtitle": "Навчальна підтримка 1:1",
             "title": "Нові навчальні партнери:в",
-            "content": "Es ist endlich so weit, wir haben eine:n Lernpartner:in für dich gefunden! {{nameHelfer}} kann dich ab sofort in {{subjectHelfer}} unterstützen. Bitte nehme Kontakt mit {{nameHelfer}} auf und vereinbare ein erstes Treffen. "
+            "content": "Нарешті: ми знайшли для тебе партнера з навчання! {{nameHelfer}} вже зараз може допомагати тобі з предметів {{subjectHelfer}}. Будь ласка, зв'яжися з {{nameHelfer}} і домовся про першу зустріч."
         },
         "angeforderteBescheinigung": {
             "buttons": ["Підтвердити дані"],
@@ -1131,7 +1131,7 @@
             "buttons": ["Переглянути партнера по навчанню"],
             "title": "Нові навчальні партнери:в",
             "subtitle": "Навчальна підтримка 1:1",
-            "content": "Es ist soweit, wir haben eine:n Schüler:in für dich gefunden! {{nameSchüler}} freut sich schon sehr auf deine Unterstützung. Bitte nehme Kontakt mit {{nameSchüler}} auf und vereinbare ein erstes Treffen."
+            "content": "Готово: ми знайшли для тебе учня! {{nameSchüler}} дуже чекає на твою підтримку. Будь ласка, зв'яжися з {{nameSchüler}} і домовся про першу зустріч."
         },
         "homeworkHelpStudent": {
             "buttons": ["На допомогу домашньому завданню\n(Реєстрація в Zoom)"],
@@ -1396,7 +1396,7 @@
                 "btn": "Розпустити навчальну пару",
                 "tooltip": "Ви повинні назвати причину.",
                 "otherFreeText": "Причина:",
-                "infoCallout": "Deine Auswahl und dein Kommentar werden nur an Lern-Fair gesendet. Dein:e Lernpartner:in {{partnerName}} kann diese nicht lesen"
+                "infoCallout": "Твій вибір і коментар надсилаються лише до Lern-Fair. Твій партнер з навчання {{partnerName}} не зможе їх прочитати."
             },
             "warningModal": {
                 "title": "Ти впевнений?",
@@ -2305,11 +2305,11 @@
         "error": "Виникла помилка при зміні пароля"
     },
     "formalEducation": {
-        "teacher": "Lehrer:in",
-        "specialEducationTeacher": "Sonderpädagoge:in",
-        "earlyChildhoodEducator": "Erzieher:in",
-        "socialWorker": "Sozialpädagoge:in",
-        "childAndAdolescentPsychologist": "Kinder- und Jugendpsychologe:in",
+        "teacher": "Учитель",
+        "specialEducationTeacher": "Корекційний педагог",
+        "earlyChildhoodEducator": "Вихователь",
+        "socialWorker": "Соціальний педагог",
+        "childAndAdolescentPsychologist": "Дитячий і підлітковий психолог",
         "other": "Різне"
     },
     "specialTeachingExperience": {
